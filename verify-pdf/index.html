@@ -20,7 +20,7 @@
         <span>Inkwell</span>
       </a>
       <nav class="nav">
-        <a href="/sign-pdf/">Sign a PDF</a>
+        <a href="/sign-pdf/">Sign a document</a>
         <a href="/verify-pdf/" aria-current="page">Verify</a>
         <a href="/guides/electronic-vs-digital-signature/" data-site-href="/guides/electronic-vs-digital-signature/">Guides</a>
       </nav>
@@ -34,7 +34,8 @@
   <main class="view">
     <div class="wrap verify">
       <h1>Verify a signed PDF</h1>
-      <p class="muted">Checks the Inkwell tamper seal: it recomputes the file's SHA-256 hash and verifies the ECDSA signature. Runs offline, and the file is never uploaded.</p>
+      <p class="muted">Checks the Inkwell tamper seal on <b>PDFs</b>: it recomputes the file's SHA-256 hash and verifies the ECDSA signature. Runs offline, and the file is never uploaded.</p>
+      <p class="note">Signed Word files and images don't carry a seal. For an image, check its PDF copy instead.</p>
       <label for="verify-input" class="dropzone" id="verify-drop">
         <strong>Drop a signed PDF here</strong>
         <span class="btn btn-primary">Choose PDF</span>

@@ -16,10 +16,10 @@
 
 export const home = {
   path: '/',
-  title: 'Sign PDF Online Free – Private, No Upload | Inkwell',
-  description: 'Sign a PDF in your browser for free. Draw, type or upload your signature, add date and initials, and download. Your file is never uploaded.',
-  h1: 'Sign PDFs online, free, without uploading them.',
-  lead: 'Draw, type or upload your signature, place it on any page, add the date and your initials, and download the signed PDF. Everything happens in your browser, so your document never leaves your device.',
+  title: 'Sign PDF, Word & Images Online Free – No Upload | Inkwell',
+  description: 'Sign PDFs, Word files and images in your browser for free. Draw, type or upload your signature, add the date and initials. Nothing is uploaded.',
+  h1: 'Sign PDF, Word and image files online, free, without uploading them.',
+  lead: 'Draw, type or upload your signature, add it to a PDF, a Word document or a photo, add the date and your initials, and download the signed file. Everything happens in your browser, so your document never leaves your device.',
   features: [
     ['Draw, type or upload', 'Smooth pen strokes, handwriting fonts, or a photo of your real signature with the white background removed automatically.'],
     ['Signature, initials, date, text', 'Every field a form usually asks for. Drag, resize and copy fields to every page.'],
@@ -30,14 +30,14 @@ export const home = {
     ['Works on any device', 'Windows, Mac, Linux, iPhone, iPad and Android, in any modern browser. No app or account.'],
   ],
   steps: [
-    'Open the signing tool and choose your PDF.',
+    'Open the signing tool and choose your PDF, Word file or image.',
     'Create your signature: draw it, type it or upload a picture.',
     'Click Signature, Date, Name or Text and drag each field into place.',
-    'Press Finish & download to save the signed PDF.',
+    'Download the signed file: PDFs as PDF, Word files as Word, images as images.',
   ],
   faq: [
     { q: 'Is Inkwell really free?', a: 'Yes. Signing is free with no account, no watermark on your pages and no limit on documents. The content pages show ads; the signing tool itself never does.' },
-    { q: 'Is my PDF uploaded to a server?', a: 'No. The PDF is read and edited by your browser using JavaScript. You can turn off your internet connection after the page loads and it still works.' },
+    { q: 'Is my file uploaded to a server?', a: 'No. Your file is read and edited by your browser using JavaScript. You can turn off your internet connection after the page loads and it still works.' },
     { q: 'Is an electronic signature legally valid?', a: 'Many countries accept electronic signatures for most everyday documents, for example under the ESIGN Act in the US and the eIDAS regulation in the EU. Some documents, such as wills or property deeds, may need more. Check the rules for your document and country.' },
     { q: 'Can I sign Word files and images?', a: 'Yes. Word (.docx) files get the signature inserted and come back as .docx. JPG, PNG and WebP images come back as signed images, with a PDF copy.' },
     { q: 'Can I sign on my phone?', a: 'Yes. Open the tool in Safari or Chrome on your phone, choose the PDF from Files or Downloads, and draw your signature with your finger.' },
@@ -143,6 +143,7 @@ export const pages = [
   },
   {
     path: '/sign-word-document/',
+    cta: 'Sign a Word file \u2014 free',
     nav: 'Sign a Word document',
     title: 'Sign a Word Document Online Free – No Upload | Inkwell',
     description: 'Add your signature, name and date to a Word (.docx) file in your browser and get a .docx back. Free, private, no upload and no account.',
@@ -167,6 +168,7 @@ export const pages = [
   },
   {
     path: '/sign-image/',
+    cta: 'Sign an image \u2014 free',
     nav: 'Sign an image or photo',
     title: 'Add a Signature to an Image or Photo – Free | Inkwell',
     description: 'Put your signature, initials and date on a JPG, PNG or WebP image in your browser. Download the signed image and a PDF copy. No upload.',

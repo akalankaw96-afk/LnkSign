@@ -31,8 +31,13 @@ const byPath = Object.fromEntries(all.map((p) => [p.path, p]));
 
 const ICON = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3-1 5-3 7-6l7-9a2 2 0 0 1 3 3l-9 7c-3 2-5 4-6 7"/><path d="M14 7l3 3"/></svg>';
 
-function cta(label = 'Sign a PDF now \u2014 free') {
+function cta(label = 'Sign a document \u2014 free') {
   return `<a class="btn btn-primary btn-lg" href="${APP}/sign-pdf/" data-app-href="/sign-pdf/">${esc(label)}</a>`;
+}
+
+function typeChips() {
+  const types = [['PDF', 'pdf'], ['Word', 'word'], ['JPG', 'img'], ['PNG', 'img'], ['WebP', 'img']];
+  return `<ul class="type-chips" aria-label="Supported file types">${types.map(([t, k]) => `<li class="chip-${k}">${t}</li>`).join('')}</ul>`;
 }
 
 function ad(slot) {
@@ -97,11 +102,11 @@ function layout(page, body, extraHead = '') {
     <div class="wrap header-row">
       <a class="logo" href="/">${ICON}<span>${esc(config.name)}</span></a>
       <nav class="nav">
-        <a href="${APP}/sign-pdf/" data-app-href="/sign-pdf/">Sign a PDF</a>
+        <a href="${APP}/sign-pdf/" data-app-href="/sign-pdf/">Sign a document</a>
         <a href="${APP}/verify-pdf/" data-app-href="/verify-pdf/">Verify</a>
         <a href="/guides/electronic-vs-digital-signature/">Guides</a>
       </nav>
-      <a class="btn btn-primary" href="${APP}/sign-pdf/" data-app-href="/sign-pdf/">Sign a PDF \u2014 free</a>
+      <a class="btn btn-primary" href="${APP}/sign-pdf/" data-app-href="/sign-pdf/">Sign a document \u2014 free</a>
     </div>
   </header>
   <main>
@@ -109,10 +114,10 @@ ${body}
   </main>
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <div class="footer-brand"><a class="logo" href="/">${ICON}<span>${esc(config.name)}</span></a><p class="small muted">Sign PDFs privately in your browser. Your files are never uploaded.</p></div>
+      <div class="footer-brand"><a class="logo" href="/">${ICON}<span>${esc(config.name)}</span></a><p class="small muted">Sign PDFs, Word files and images privately in your browser. Your files are never uploaded.</p></div>
       <nav class="footer-links" aria-label="Footer">
-        <a href="${APP}/sign-pdf/" data-app-href="/sign-pdf/">Sign a PDF</a>
-        <a href="${APP}/verify-pdf/" data-app-href="/verify-pdf/">Verify a PDF</a>
+        <a href="${APP}/sign-pdf/" data-app-href="/sign-pdf/">Sign a document</a>
+        <a href="${APP}/verify-pdf/" data-app-href="/verify-pdf/">Verify a signed PDF</a>
         ${pages.map((p) => `<a href="${p.path}">${esc(p.nav)}</a>`).join('\n        ')}
         <a href="${privacy.path}">Privacy</a>
       </nav>
@@ -129,6 +134,7 @@ function renderHome(p) {
         <h1>${esc(p.h1)}</h1>
         <p>${fill(p.lead)}</p>
         <div class="row">${cta()}</div>
+        ${typeChips()}
         <ul class="ticks"><li>No upload</li><li>No account</li><li>No watermark</li><li>Works offline</li></ul>
       </div>
     </section>
@@ -167,12 +173,12 @@ function renderArticle(p, { ads = true } = {}) {
         <p class="crumbs"><a href="/">${esc(config.name)}</a> \u203a ${esc(p.nav || p.h1)}</p>
         <h1>${esc(p.h1)}</h1>
         <p class="lead">${fill(p.lead)}</p>
-        ${ads ? `<div class="row">${cta()}</div>` : ''}
+        ${ads ? `<div class="row">${cta(p.cta)}</div>${typeChips()}` : ''}
       </header>
       ${stepsBlock(p.steps)}
       ${sections}
       ${faqBlock(p.faq)}
-      ${ads ? `<section class="cta-band small-band"><h2>Sign your PDF now</h2><p class="muted">Free and private. Your file never leaves your device.</p>${cta()}</section>` : ''}
+      ${ads ? `<section class="cta-band small-band"><h2>Sign your document now</h2><p class="muted">Free and private. Your file never leaves your device.</p>${cta(p.cta)}</section>` : ''}
       ${relatedBlock(p.related)}
       ${ads ? ad('article-bottom') : ''}
     </article>`;
@@ -186,8 +192,10 @@ function write(rel, content) {
 }
 
 const outputs = [['index.html', renderHome(home)]];
-for (const p of pages) outputs.push([path.join(p.path, 'index.html'), renderArticle(p)]);
-outputs.push([path.join(privacy.path, 'index.html'), renderArticle(privacy, { ads: false })]);
+// Always forward slashes (works on Windows too, and Vite expects them).
+const entry = (urlPath) => `${urlPath.replace(/^\/+/, '')}index.html`;
+for (const p of pages) outputs.push([entry(p.path), renderArticle(p)]);
+outputs.push([entry(privacy.path), renderArticle(privacy, { ads: false })]);
 for (const [rel, html] of outputs) write(rel, html);
 
 const today = new Date().toISOString().slice(0, 10);
@@ -203,5 +211,5 @@ Sitemap: ${SITE}/sitemap.xml
 `);
 
 // Used by vite.config.js to know every HTML entry.
-write('content/.generated.json', JSON.stringify(outputs.map(([rel]) => rel.replace(/^\/+/, '')), null, 2));
+write('content/.generated.json', JSON.stringify(outputs.map(([rel]) => rel), null, 2));
 console.log(`[generate] ${outputs.length} pages, sitemap.xml, robots.txt (${prod ? 'prod' : 'dev'} links)`);

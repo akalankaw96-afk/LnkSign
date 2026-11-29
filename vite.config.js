@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 // (listed by scripts/generate.mjs) plus the two app pages.
 const root = path.dirname(fileURLToPath(import.meta.url));
 const generated = JSON.parse(fs.readFileSync(path.join(root, 'content/.generated.json'), 'utf8'));
-const pages = [...generated, 'sign-pdf/index.html', 'verify-pdf/index.html'];
+// Normalise to forward slashes in case the list was made on Windows.
+const pages = [...generated, 'sign-pdf/index.html', 'verify-pdf/index.html'].map((p) => p.replace(/\\/g, '/').replace(/^\/+/, ''));
 
 export default defineConfig({
   build: {

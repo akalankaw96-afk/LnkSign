@@ -90,6 +90,12 @@ function renderRecent() {
   }
   for (const r of list) {
     const li = document.createElement('li');
+    const ext = (r.name.split('.').pop() || '').toLowerCase();
+    const icon = document.createElement('span');
+    icon.className = `ricon${ext === 'docx' ? ' word' : ['jpg', 'jpeg', 'png', 'webp'].includes(ext) ? ' img' : ''}`;
+    icon.textContent = ext === 'docx' ? 'DOCX' : ['jpg', 'jpeg', 'png', 'webp'].includes(ext) ? 'IMG' : 'PDF';
+    icon.setAttribute('aria-hidden', 'true');
+    li.append(icon);
     const b = document.createElement('b');
     b.textContent = r.name;
     const span = document.createElement('span');
@@ -109,8 +115,17 @@ async function openFile(file) {
     console.error(err);
     return toast(err?.message || 'Could not open that file.');
   }
-  if (/\.doc$/i.test(file.name)) return toast('Old .doc files are not supported. In Word, save it as .docx or PDF first.');
-  toast('Choose a PDF, Word (.docx) or image file (JPG, PNG, WebP).');
+  toast(unsupportedMessage(file.name));
+}
+
+function unsupportedMessage(name) {
+  const ext = (name.split('.').pop() || '').toLowerCase();
+  if (ext === 'doc' || ext === 'rtf' || ext === 'odt') return `.${ext} files aren't supported. In Word, choose Save As → .docx or PDF, then open that.`;
+  if (ext === 'heic' || ext === 'heif') return 'iPhone HEIC photos aren\u2019t supported yet. Share the photo as JPG (or set Camera → Formats → Most Compatible).';
+  if (['xls', 'xlsx', 'csv', 'ods'].includes(ext)) return 'Spreadsheets aren\u2019t supported. Save or print the sheet as PDF, then sign the PDF.';
+  if (['ppt', 'pptx', 'odp', 'key'].includes(ext)) return 'Presentations aren\u2019t supported. Export the slides as PDF, then sign the PDF.';
+  if (['gif', 'bmp', 'tif', 'tiff'].includes(ext)) return `.${ext} images aren't supported. Save the image as JPG or PNG first.`;
+  return 'Choose a PDF, Word (.docx) or image file (JPG, PNG, WebP).';
 }
 
 async function openPdf(file) {
@@ -123,20 +138,27 @@ async function openImage(file) {
   const mime = imageMime(file);
   const bytes = new Uint8Array(await imageToPdf(canvas, mime));
   await openPdfBytes(bytes, file.name, { kind: 'image', canvas, mime });
-  // Audit page and seal only exist in the PDF copy; say so in the panel.
-  toast('Image opened. You will get a signed image and a PDF copy.');
+}
+
+/** Release the previous pdf.js document (and its worker memory). */
+function closePdf() {
+  try { state.pdfTask?.destroy(); } catch { /* already closed */ }
+  state.pdfTask = null;
+  state.pdf = null;
 }
 
 async function openPdfBytes(bytes, name, source) {
-  let pdf;
+  let pdf, task;
   try {
     // pdf.js takes ownership of the buffer it is given, so pass a copy.
-    pdf = await pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise;
+    task = pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false });
+    pdf = await task.promise;
   } catch (err) {
     if (err?.name === 'PasswordException') return toast('This PDF is password protected. Remove the password first.');
     return toast('Could not open this PDF. It may be damaged.');
   }
-  if (state.pdf) state.pdf.destroy();
+  closePdf();
+  state.pdfTask = task;
   const viewports = [];
   for (let i = 1; i <= pdf.numPages; i++) {
     viewports.push((await pdf.getPage(i)).getViewport({ scale: 1 }));
@@ -147,6 +169,15 @@ async function openPdfBytes(bytes, name, source) {
   });
   store.addRecent(name, 'Draft');
   $('#file-name').textContent = name;
+  const isImg = source.kind === 'image';
+  const ext = isImg ? (source.mime === 'image/jpeg' ? 'JPG' : 'PNG') : 'PDF';
+  const badge = $('#file-type');
+  badge.textContent = isImg ? (name.split('.').pop() || ext).toUpperCase() : 'PDF';
+  badge.classList.toggle('is-img', isImg);
+  $('#finish-label').textContent = isImg ? `Finish & download ${ext}` : 'Finish & download PDF';
+  $('#image-note').hidden = !isImg;
+  $('#view-editor').classList.toggle('is-image', isImg);
+  $('#palette-title').textContent = isImg ? 'Drag a field onto the image' : 'Drag a field onto the page';
   show('editor');
   state.scale = fitScale();
   await Promise.all([renderPages(), renderThumbs()]);
@@ -243,9 +274,11 @@ $('#pages').addEventListener('scroll', () => {
 
 function updatePageInfo() {
   const n = state.viewports.length;
-  $('#page-indicator').textContent = `Page ${state.currentPage + 1} of ${n}`;
+  const isImg = state.source.kind === 'image';
+  $('#page-indicator').textContent = isImg ? 'Image' : `Page ${state.currentPage + 1} of ${n}`;
   const count = state.fields.length;
-  $('#file-sub').textContent = `${n} page${n === 1 ? '' : 's'} · ${count} field${count === 1 ? '' : 's'} placed · stays on this device`;
+  const what = isImg ? `${state.source.canvas.width} × ${state.source.canvas.height} px image` : `${n} page${n === 1 ? '' : 's'}`;
+  $('#file-sub').textContent = `${what} · ${count} field${count === 1 ? '' : 's'} placed · stays on this device`;
   for (const t of $$('.thumb')) {
     const i = Number(t.dataset.page);
     const k = state.fields.filter((f) => f.page === i).length;
@@ -747,7 +780,7 @@ async function openWord(file) {
   const hasPh = info.placeholders.signature > 0;
   let last = -1;
   info.paragraphs.forEach((p) => { if (p.text.trim()) last = p.index; });
-  if (state.pdf) { state.pdf.destroy(); state.pdf = null; }
+  closePdf();
   Object.assign(state, {
     fileName: file.name, source: { kind: 'word' }, result: null, fields: [],
     word: { buffer, info, mode: hasPh ? 'placeholders' : 'end', selected: last },
@@ -865,6 +898,7 @@ $('#word-finish').addEventListener('click', async () => {
       ['Tamper seal', 'Not available for Word files (save as PDF to seal)'],
       ['File size', `${(bytes.length / 1024).toFixed(0)} KB`],
     ]);
+    setDoneType('docx');
     store.addRecent(state.fileName, 'Signed');
     show('done');
   } catch (err) {
@@ -885,8 +919,9 @@ $('#finish').addEventListener('click', async () => {
   if (!state.fields.length) return toast('Add at least one field before finishing.');
   const btn = $('#finish');
   btn.disabled = true;
-  const label = btn.lastChild.textContent;
-  btn.lastChild.textContent = ' Building…';
+  const labelEl = $('#finish-label');
+  const label = labelEl.textContent;
+  labelEl.textContent = 'Building…';
   try {
     const now = new Date();
     const signedAt = now.toISOString();
@@ -927,12 +962,14 @@ $('#finish').addEventListener('click', async () => {
       ['Signer', signer || '(no name given)'],
       ['Signed at', now.toLocaleString()],
       ['Fields', fieldSummary],
-      ['Pages', `${state.viewports.length}${audit ? ' + 1 audit page' : ''}`],
-      ['Tamper seal', seal ? `ECDSA P-256 · key ${seal.keyId}` : 'Off'],
+      ...(state.source.kind === 'image'
+        ? [['Files', `Signed image + PDF copy${audit ? ' (with audit page)' : ''}`]]
+        : [['Pages', `${state.viewports.length}${audit ? ' + 1 audit page' : ''}`]]),
+      ['Tamper seal', seal ? `ECDSA P-256 · key ${seal.keyId}${state.source.kind === 'image' ? ' (PDF copy)' : ''}` : 'Off'],
       ['File size', `${(main.blob.size / 1024).toFixed(0)} KB`],
     ];
-    if (state.source.kind === 'image') rows.push(['Note', 'The audit page and tamper seal are in the PDF copy only.']);
     fillSummary(rows);
+    setDoneType(state.source.kind === 'image' ? main.name.split('.').pop() : 'pdf');
     store.addRecent(state.fileName, 'Signed');
     show('done');
   } catch (err) {
@@ -941,7 +978,7 @@ $('#finish').addEventListener('click', async () => {
     toast(msg);
   } finally {
     btn.disabled = false;
-    btn.lastChild.textContent = label;
+    labelEl.textContent = label;
   }
 });
 
@@ -960,6 +997,18 @@ function setResult(main, alt, hashLabel) {
   $('#hash-label').textContent = hashLabel;
   const file = new File([main.blob], main.name, { type: main.type });
   $('#share-btn').hidden = !(navigator.canShare && navigator.canShare({ files: [file] }));
+}
+
+function setDoneType(ext) {
+  const e = String(ext).toLowerCase();
+  const kind = e === 'pdf' ? 'pdf' : e === 'docx' ? 'word' : 'img';
+  const badge = $('#done-type');
+  badge.textContent = e.toUpperCase();
+  badge.className = `type-badge type-badge-lg${kind === 'word' ? ' type-badge-word' : kind === 'img' ? ' is-img' : ''}`;
+  $('#done-title').textContent = { pdf: 'Your PDF is signed', word: 'Your Word file is signed', img: 'Your image is signed' }[kind];
+  const v = $('#done-verify');
+  v.hidden = kind === 'word';
+  v.textContent = kind === 'img' ? 'Verify the PDF copy' : 'Verify a signed PDF';
 }
 
 function fillSummary(rows) {
