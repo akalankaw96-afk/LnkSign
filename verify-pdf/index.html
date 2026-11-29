@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verify a Signed PDF – Inkwell (check if a PDF was changed)</title>
+  <meta name="description" content="Check whether a PDF signed with Inkwell has been changed since it was signed. The check runs in your browser; the file is never uploaded." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#2741C4" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="wrap header-row">
+      <a class="logo" href="/" data-site-href="/">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3-1 5-3 7-6l7-9a2 2 0 0 1 3 3l-9 7c-3 2-5 4-6 7"/><path d="M14 7l3 3"/></svg>
+        <span>Inkwell</span>
+      </a>
+      <nav class="nav">
+        <a href="/sign-pdf/">Sign a PDF</a>
+        <a href="/verify-pdf/" aria-current="page">Verify</a>
+        <a href="/guides/electronic-vs-digital-signature/" data-site-href="/guides/electronic-vs-digital-signature/">Guides</a>
+      </nav>
+      <span class="badge-local">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        100% in your browser
+      </span>
+    </div>
+  </header>
+
+  <main class="view">
+    <div class="wrap verify">
+      <h1>Verify a signed PDF</h1>
+      <p class="muted">Checks the Inkwell tamper seal: it recomputes the file's SHA-256 hash and verifies the ECDSA signature. Runs offline, and the file is never uploaded.</p>
+      <label for="verify-input" class="dropzone" id="verify-drop">
+        <strong>Drop a signed PDF here</strong>
+        <span class="btn btn-primary">Choose PDF</span>
+      </label>
+      <input id="verify-input" type="file" accept="application/pdf,.pdf" hidden />
+      <div id="verify-result"></div>
+      <p class="small muted">A valid seal proves the file is unchanged since it was sealed. It does not prove who the signer is.</p>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/src/verify.js"></script>
+</body>
+</html>

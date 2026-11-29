@@ -1,0 +1,23 @@
+{
+  "name": "inkwell-esign",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Client-side PDF e-signing. Files never leave the browser.",
+  "scripts": {
+    "predev": "node scripts/generate.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/generate.mjs --prod",
+    "build": "vite build",
+    "preview": "vite preview",
+    "pages": "node scripts/generate.mjs"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.2.108",
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}

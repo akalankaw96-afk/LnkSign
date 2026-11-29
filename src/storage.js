@@ -1,0 +1,67 @@
+// Everything is stored on this device only: localStorage for small settings
+// and signatures, IndexedDB for the signing key (CryptoKey objects can be
+// stored there without ever exporting the private key).
+
+const LS = {
+  sig: 'inkwell.signature',
+  initials: 'inkwell.initials',
+  name: 'inkwell.name',
+  recent: 'inkwell.recent',
+};
+
+function safeGet(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function safeSet(key, value) {
+  try {
+    if (value == null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+  } catch { /* storage full or blocked: ignore */ }
+}
+
+export const store = {
+  getSignature: (kind) => safeGet(kind === 'initials' ? LS.initials : LS.sig),
+  setSignature: (kind, dataUrl) => safeSet(kind === 'initials' ? LS.initials : LS.sig, dataUrl),
+  getName: () => safeGet(LS.name) || '',
+  setName: (n) => safeSet(LS.name, n),
+  getRecent() {
+    try { return JSON.parse(safeGet(LS.recent) || '[]'); } catch { return []; }
+  },
+  addRecent(name, status) {
+    const list = store.getRecent().filter((r) => r.name !== name);
+    list.unshift({ name, status, at: Date.now() });
+    safeSet(LS.recent, JSON.stringify(list.slice(0, 5)));
+  },
+};
+
+// ---- IndexedDB (key-value) ----
+const DB_NAME = 'inkwell';
+const STORE = 'kv';
+
+function openDb() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore(STORE);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+export async function idbGet(key) {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const req = db.transaction(STORE, 'readonly').objectStore(STORE).get(key);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+export async function idbSet(key, value) {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).put(value, key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
