@@ -17,7 +17,7 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 const MAX_BYTES = 50 * 1024 * 1024;
-const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5];
+const ZOOMS = [0.25, 0.35, 0.5, 0.65, 0.75, 1, 1.25, 1.5, 2, 2.5];
 
 // Default field sizes in PDF points (1/72 inch).
 const DEFAULT_SIZE = {
@@ -54,6 +54,7 @@ const state = {
 function show(name) {
   for (const v of $$('.view')) v.hidden = v.id !== `view-${name}`;
   document.body.classList.toggle('editing', name === 'editor' || name === 'word');
+  document.body.classList.toggle('word-mode', name === 'word');
   if (name === 'upload') renderRecent();
   window.scrollTo(0, 0);
 }
@@ -184,10 +185,12 @@ async function openPdfBytes(bytes, name, source) {
 }
 
 function fitScale() {
-  const avail = $('#pages').clientWidth - 48;
+  const c = $('#pages');
+  const cs = getComputedStyle(c);
+  const avail = c.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 4;
   const w = Math.max(...state.viewports.map((v) => v.width));
   const fit = avail / w;
-  return Math.max(0.5, Math.min(1.5, Math.round(fit * 20) / 20));
+  return Math.max(0.25, Math.min(1.5, Math.floor(fit * 20) / 20));
 }
 
 /* ---------------- Editor: render pages ---------------- */

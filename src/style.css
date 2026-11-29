@@ -89,7 +89,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sep { width: 1px; height: 24px; background: var(--line); margin: 0 4px; }
 .zoom-label { font-size: 14px; font-weight: 500; min-width: 48px; text-align: center; }
 .page-indicator { font-size: 14px; color: var(--muted); padding: 0 10px; }
-body.editing { height: 100vh; overflow: hidden; }
+body.editing { height: 100vh; height: 100dvh; overflow: hidden; }
 .editor-body { flex: 1; display: flex; min-height: 0; }
 .thumbs { flex: 0 0 150px; background: var(--surface); border-right: 1px solid var(--line); padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
 #thumb-list { display: flex; flex-direction: column; gap: 14px; align-items: center; }
@@ -131,9 +131,10 @@ body.editing { height: 100vh; overflow: hidden; }
 .field-toolbar button:hover { background: rgba(255,255,255,.15); }
 
 /* Modal */
-dialog { border: 0; padding: 0; border-radius: 20px; width: min(760px, calc(100vw - 32px)); box-shadow: 0 24px 64px rgba(0,0,0,.25); }
+dialog { border: 0; padding: 0; border-radius: 20px; width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); box-shadow: 0 24px 64px rgba(0,0,0,.25); overflow: hidden; }
+dialog[open] { display: flex; }
 dialog::backdrop { background: rgba(20,24,38,.55); }
-.modal { display: flex; flex-direction: column; }
+.modal { display: flex; flex-direction: column; width: 100%; min-height: 0; }
 .modal-head { padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); }
 .modal-head h2 { font-size: 22px; font-weight: 600; }
 .modal-tabs { padding: 20px 24px 0; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
@@ -144,7 +145,7 @@ dialog::backdrop { background: rgba(20,24,38,.55); }
 .kind-switch button { height: 40px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 9px; background: #fff; font-size: 14px; color: var(--muted); }
 .kind-switch button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .tab-panel { display: flex; flex-direction: column; gap: 14px; }
-.modal-body { padding: 16px 24px; display: flex; flex-direction: column; gap: 14px; }
+.modal-body { padding: 16px 24px; display: flex; flex-direction: column; gap: 14px; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 .pad-wrap { position: relative; height: 240px; border: 1px solid var(--line-2); border-radius: 14px; background: #fbfbfd; overflow: hidden; }
 #pad { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; z-index: 1; }
 .pad-line { position: absolute; left: 40px; right: 40px; bottom: 56px; border-top: 1px dashed #b9c0d4; }
@@ -193,12 +194,83 @@ dialog::backdrop { background: rgba(20,24,38,.55); }
 
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 10px; font-size: 14px; z-index: 100; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
 
+/* ---------- Tablet & phone ---------- */
 @media (max-width: 900px) {
-  .editor-body { flex-wrap: wrap; height: auto; }
   .thumbs { display: none; }
-  .pages { flex-basis: 100%; max-height: 70vh; }
-  .panel { flex: 1 1 100%; border-left: 0; border-top: 1px solid var(--line); }
   .kind-switch { margin-left: 0; }
+  /* Editor: document on top, a compact tool tray below it. */
+  .editor-body { flex-direction: column; }
+  .editor .pages { flex: 1 1 auto; min-height: 0; padding: 16px 12px; gap: 16px; }
+  .editor .panel { flex: 0 0 auto; max-height: min(28dvh, 210px); border-left: 0; border-top: 1px solid var(--line); padding: 12px 16px 16px; gap: 16px; box-shadow: 0 -6px 16px rgba(20,24,38,.06); }
+  .editor .panel-block:has(.palette) { order: -1; }
+  .palette { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 4px; scrollbar-width: none; }
+  .palette::-webkit-scrollbar { display: none; }
+  .palette button { flex: 0 0 auto; min-width: 104px; height: 46px; text-align: center; }
+  .panel-block:has(.palette) > .muted.small { display: none; }
+  /* Word view scrolls as one page on small screens. */
+  body.editing.word-mode { height: auto; overflow: auto; }
+  #view-word .editor-body { display: block; }
+  #view-word .pages { overflow: visible; padding: 16px 12px; }
+  #view-word .panel { max-height: none; box-shadow: none; }
+}
+
+@media (max-width: 700px) {
+  /* Compact app header: one row, no badge. */
+  .app-header .header-row { flex-wrap: nowrap; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+  .app-header .badge-local, #nav-signatures { display: none; }
+  .logo span { font-size: 19px; }
+  .logo svg { width: 24px; height: 24px; }
+  .app-header .nav { gap: 14px; overflow-x: auto; scrollbar-width: none; }
+  .app-header .nav a { font-size: 14px; white-space: nowrap; }
+  .wrap { padding: 0 16px; }
+
+  /* Editor top bar: name + finish on row 1, tools on row 2. */
+  .topbar { padding: 8px 12px; gap: 8px; }
+  .topbar-left { flex: 1 1 0; min-width: 0; gap: 4px; }
+  .file-meta strong { max-width: 46vw; font-size: 14px; }
+  #file-sub, #word-sub { display: none; }
+  .topbar > .btn-primary { height: 40px; padding: 0 12px; font-size: 13px; }
+  .topbar > .btn-primary svg { display: none; }
+  .toolgroup { order: 3; flex: 1 1 100%; justify-content: space-between; padding: 2px; }
+  .toolgroup .icon-btn { width: 44px; height: 40px; }
+  .page-indicator { padding: 0 6px; font-size: 13px; }
+
+  /* Signature dialog becomes a full-screen sheet. */
+  dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; }
+  .modal { height: 100%; }
+  .modal-head { padding: 14px 16px; }
+  .modal-head h2 { font-size: 19px; }
+  .modal-tabs { padding: 12px 16px 0; gap: 10px; }
+  .segmented { flex: 1 1 100%; }
+  .segmented button { flex: 1; padding: 0 8px; }
+  .kind-switch { flex: 1 1 100%; }
+  .kind-switch button { flex: 1; }
+  .modal-body { padding: 12px 16px; }
+  .pad-wrap { height: min(44dvh, 300px); }
+  .pad-line { left: 20px; right: 20px; bottom: 44px; }
+  .pad-hint { left: 20px; right: 20px; bottom: 16px; font-size: 12px; }
+  .pad-tools { gap: 16px; }
+  .font-choices { grid-template-columns: 1fr; }
+  .font-choices button { height: 60px; }
+  .modal-foot { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+  .modal-foot .btn { flex: 1; justify-content: center; }
+  #sig-clear { flex: 0 0 auto; }
+  .modal-foot .spacer { display: none; }
+
+  /* Done / verify / upload headings. */
+  .done-main h1, .upload-head h1 { font-size: 30px; }
+  .verify h1 { font-size: 28px; }
+  .done, .upload-view, .verify { padding-top: 24px; }
+  .summary dl, .result dl { grid-template-columns: 96px 1fr; }
+  .text-input, .field-label input { font-size: 16px; }
+}
+
+/* Bigger handles and buttons for fingers. */
+@media (pointer: coarse) {
+  .handle { width: 26px; height: 26px; right: -14px; bottom: -14px; border-radius: 50%; }
+  .field-toolbar { top: -52px; }
+  .field-toolbar button { height: 40px; padding: 0 10px; font-size: 13px; }
+  .ink { width: 40px; height: 40px; }
 }
 
 /* App: upload view */
@@ -304,3 +376,8 @@ dialog::backdrop { background: rgba(20,24,38,.55); }
 .recent li .ricon.img { background: #0d9488; }
 .wpara mark { background: #ffe58a; outline: 1px solid #e0b400; font-weight: 600; }
 .is-image .thumbs { display: none; }
+
+@media (max-width: 900px) {
+  .word-page { padding: 24px 18px; }
+  .word-explainer { font-size: 13px; }
+}
