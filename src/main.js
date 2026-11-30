@@ -9,6 +9,7 @@ import { toast, isPdf, setupFileDrop } from './ui.js';
 import { ensureHost, rewriteLinks } from './hosts.js';
 import { isImage, imageMime, loadImageFile, imageToPdf, renderSignedImage } from './imageDoc.js';
 import { isDocx, readDocx, signDocx } from './docx.js';
+import './analytics.js';
 
 // The tool only runs on the app hostname (see site.config.js).
 ensureHost('app');
