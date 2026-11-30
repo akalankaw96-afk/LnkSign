@@ -2,6 +2,7 @@
 import './style.css';
 import { ensureHost, rewriteLinks } from './hosts.js';
 import { initAds } from './ads.js';
+import './analytics.js';
 
 ensureHost('site');
 rewriteLinks();

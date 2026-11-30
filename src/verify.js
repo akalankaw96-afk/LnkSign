@@ -2,6 +2,7 @@ import './style.css';
 import { verifyPdf } from './seal.js';
 import { toast, isPdf, setupFileDrop } from './ui.js';
 import { ensureHost, rewriteLinks } from './hosts.js';
+import './analytics.js';
 
 ensureHost('app');
 rewriteLinks();
