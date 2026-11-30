@@ -38,30 +38,46 @@ export const store = {
 const DB_NAME = 'inkwell';
 const STORE = 'kv';
 
+// Some browsers (private modes, in-app browsers) never answer an IndexedDB
+// request. Every call gets a time limit, so callers can fall back instead of
+// waiting forever.
+const IDB_TIMEOUT_MS = 2000;
+
+function withTimeout(promise, ms = IDB_TIMEOUT_MS) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error('IndexedDB did not respond')), ms)),
+  ]);
+}
+
+let dbPromise = null;
 function openDb() {
-  return new Promise((resolve, reject) => {
+  if (!('indexedDB' in window)) return Promise.reject(new Error('IndexedDB not available'));
+  dbPromise ||= withTimeout(new Promise((resolve, reject) => {
     const req = indexedDB.open(DB_NAME, 1);
     req.onupgradeneeded = () => req.result.createObjectStore(STORE);
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
-  });
+    req.onblocked = () => reject(new Error('IndexedDB blocked'));
+  })).catch((err) => { dbPromise = null; throw err; });
+  return dbPromise;
 }
 
 export async function idbGet(key) {
   const db = await openDb();
-  return new Promise((resolve, reject) => {
+  return withTimeout(new Promise((resolve, reject) => {
     const req = db.transaction(STORE, 'readonly').objectStore(STORE).get(key);
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
-  });
+  }));
 }
 
 export async function idbSet(key, value) {
   const db = await openDb();
-  return new Promise((resolve, reject) => {
+  return withTimeout(new Promise((resolve, reject) => {
     const tx = db.transaction(STORE, 'readwrite');
     tx.objectStore(STORE).put(value, key);
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
-  });
+  }));
 }

@@ -34,12 +34,18 @@ function fromB64(str) {
   return out;
 }
 
+let sessionKey = null; // used when the browser's storage is unavailable
+
 async function getKeyPair() {
-  let kp = await idbGet('signing-key').catch(() => null);
+  if (sessionKey) return sessionKey;
+  let storageOk = true;
+  let kp = await idbGet('signing-key').catch(() => { storageOk = false; return null; });
   if (!kp) {
     // Private key is non-extractable: it can sign but can never be read out.
     kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign', 'verify']);
-    await idbSet('signing-key', kp).catch(() => {});
+    // If storage is unavailable, keep the key for this session only.
+    if (storageOk) await idbSet('signing-key', kp).catch(() => { sessionKey = kp; });
+    else sessionKey = kp;
   }
   return kp;
 }
