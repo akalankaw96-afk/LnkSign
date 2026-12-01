@@ -24,6 +24,14 @@ if (prod && !configured) {
 const APP = prod && configured ? trim(config.appUrl) : '';
 const SITE = trim(config.siteUrl);
 
+// Vercel Web Analytics (cookie-free page views). Content pages only: the
+// signing tool never loads it. Added only to production builds, because the
+// script exists only on Vercel's servers.
+const ANALYTICS = prod
+  ? `<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>`
+  : '';
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fill = (html) => html.replaceAll('{{APP}}', APP);
 const all = [home, ...pages, privacy];
@@ -94,6 +102,7 @@ function layout(page, body, extraHead = '') {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   ${extraHead}
+  ${ANALYTICS}
   <script type="module" src="/src/site.js"></script>
 </head>
 <body class="site">
