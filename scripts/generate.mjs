@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import config from '../site.config.js';
-import { home, pages, privacy } from '../content/pages.js';
+import { home, pages, privacy, trust } from '../content/pages.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const prod = process.argv.includes('--prod');
@@ -34,7 +34,7 @@ const ANALYTICS = prod
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fill = (html) => html.replaceAll('{{APP}}', APP);
-const all = [home, ...pages, privacy];
+const all = [home, ...pages, privacy, ...trust];
 const byPath = Object.fromEntries(all.map((p) => [p.path, p]));
 
 const ICON = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3-1 5-3 7-6l7-9a2 2 0 0 1 3 3l-9 7c-3 2-5 4-6 7"/><path d="M14 7l3 3"/></svg>';
@@ -128,7 +128,10 @@ ${body}
         <a href="${APP}/sign-pdf/" data-app-href="/sign-pdf/">Sign a document</a>
         <a href="${APP}/verify-pdf/" data-app-href="/verify-pdf/">Verify a signed PDF</a>
         ${pages.map((p) => `<a href="${p.path}">${esc(p.nav)}</a>`).join('\n        ')}
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
         <a href="${privacy.path}">Privacy</a>
+        <a href="/terms/">Terms</a>
       </nav>
     </div>
   </footer>
@@ -205,6 +208,7 @@ const outputs = [['index.html', renderHome(home)]];
 const entry = (urlPath) => `${urlPath.replace(/^\/+/, '')}index.html`;
 for (const p of pages) outputs.push([entry(p.path), renderArticle(p)]);
 outputs.push([entry(privacy.path), renderArticle(privacy, { ads: false })]);
+for (const p of trust) outputs.push([entry(p.path), renderArticle(p, { ads: false })]);
 for (const [rel, html] of outputs) write(rel, html);
 
 const today = new Date().toISOString().slice(0, 10);

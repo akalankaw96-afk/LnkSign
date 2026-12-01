@@ -7,5 +7,8 @@
   "sign-word-document/index.html",
   "sign-image/index.html",
   "guides/electronic-vs-digital-signature/index.html",
-  "privacy/index.html"
+  "privacy/index.html",
+  "about/index.html",
+  "contact/index.html",
+  "terms/index.html"
 ]
