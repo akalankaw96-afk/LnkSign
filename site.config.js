@@ -1,6 +1,6 @@
 // Site settings. Edit these before deploying.
 //
-// Inkwell runs on TWO hostnames from ONE deployment:
+// SignLocally runs on TWO hostnames from ONE deployment:
 //   siteUrl → content pages (home, landing pages, guides). Ads are allowed here.
 //   appUrl  → the signing tool (/sign-pdf/, /verify-pdf/). Never any ads.
 //
@@ -12,9 +12,9 @@
 // Point both domains at the same Netlify / Vercel / Cloudflare Pages site.
 // While these still say example.com, links stay relative and nothing redirects.
 export default {
-  name: 'Inkwell',
-  siteUrl: 'https://www.example.com',
-  appUrl: 'https://app.example.com',
+  name: 'SignLocally',
+  siteUrl: 'https://www.signlocally.com',
+  appUrl: 'https://app.signlocally.com',
 
   // Google AdSense. Leave empty until your account is approved.
   adsenseClient: '', // e.g. 'ca-pub-1234567890123456'

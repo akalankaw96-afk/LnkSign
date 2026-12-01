@@ -84,7 +84,7 @@ function addAuditPage(doc, font, bold, a) {
   let y = 730;
   page.drawText('Signing certificate', { x: 56, y, size: 22, font: bold, color: ink });
   y -= 22;
-  page.drawText('Generated in the browser by Inkwell. No data left the signer’s device.', { x: 56, y, size: 10, font, color: grey });
+  page.drawText('Signed privately with SignLocally (signlocally.com). No data left the signer’s device.', { x: 56, y, size: 10, font, color: grey });
   y -= 36;
 
   const rows = [

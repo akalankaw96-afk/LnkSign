@@ -29,8 +29,8 @@ async function verifyFile(file) {
     h.textContent = '✗ Seal check failed';
     p.textContent = result.reason;
   } else {
-    h.textContent = 'No Inkwell seal found';
-    p.textContent = 'This file was not sealed by Inkwell, or the seal was removed.';
+    h.textContent = 'No SignLocally seal found';
+    p.textContent = 'This file was not sealed by SignLocally, or the seal was removed.';
   }
   card.append(h, p);
   if (result.seal) {

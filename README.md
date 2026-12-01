@@ -1,4 +1,6 @@
-# Inkwell: client-side PDF e-signing
+# SignLocally: private e-signing in the browser
+
+Live: https://www.signlocally.com · Tool: https://app.signlocally.com
 
 Sign PDFs entirely in the browser. The file is never uploaded: it is read,
 rendered, edited and saved on the user's own device.
@@ -50,7 +52,7 @@ saved signatures, recent file names or the seal key. In production:
 
 1. Set `siteUrl`, `appUrl` in `site.config.js`.
 2. `npm run build` and deploy `dist/` to Netlify or Cloudflare Pages (`public/_headers`
-   sets the security headers there). On Vercel, copy those headers into `vercel.json`.
+   sets the security headers there), or to Vercel (`vercel.json` sets build settings and headers).
 3. Add **both** domains to the same site in your host's dashboard.
 4. Submit `https://<siteUrl>/sitemap.xml` in Google Search Console.
 5. After AdSense approval: put your `ca-pub-…` ID and ad unit IDs in `site.config.js`,
@@ -83,7 +85,7 @@ Preview ad placement any time with `?ads=preview` on a content page (dev shows t
 - **Export:** pdf-lib writes the fields into the original PDF. Rotated pages are handled.
 - **Audit page (optional):** signer, time, fields placed, original file SHA-256.
 - **Tamper seal (optional):** see below.
-- **Verify page:** checks the seal of any Inkwell-signed PDF, offline.
+- **Verify page:** checks the seal of any SignLocally-signed PDF, offline.
 - **Share:** uses the Web Share API on devices that support it.
 
 ## How the tamper seal works
@@ -136,4 +138,3 @@ On export, `viewport.convertToPdfPoint()` maps them back to real PDF coordinates
 - **Legal identity, trusted timestamps and multi-party signing** need a small backend
   (email/OTP checks, a timestamp server, sending documents to others).
 - **Offline:** add a service worker (e.g. `vite-plugin-pwa`) to make it installable as an app.
-"# LnkSign" 

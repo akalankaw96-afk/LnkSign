@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Electronic vs Digital Signature: What’s the Difference? | Inkwell</title>
+  <title>Electronic vs Digital Signature: What’s the Difference? | SignLocally</title>
   <meta name="description" content="Electronic and digital signatures are not the same. Learn what each one is, how they prove a document was not changed, and which one you need." />
-  <link rel="canonical" href="https://www.example.com/guides/electronic-vs-digital-signature/" />
+  <link rel="canonical" href="https://www.signlocally.com/guides/electronic-vs-digital-signature/" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Inkwell" />
-  <meta property="og:title" content="Electronic vs Digital Signature: What’s the Difference? | Inkwell" />
+  <meta property="og:site_name" content="SignLocally" />
+  <meta property="og:title" content="Electronic vs Digital Signature: What’s the Difference? | SignLocally" />
   <meta property="og:description" content="Electronic and digital signatures are not the same. Learn what each one is, how they prove a document was not changed, and which one you need." />
-  <meta property="og:url" content="https://www.example.com/guides/electronic-vs-digital-signature/" />
+  <meta property="og:url" content="https://www.signlocally.com/guides/electronic-vs-digital-signature/" />
   <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#2741C4" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -23,7 +23,7 @@
   <!-- Generated from content/pages.js by scripts/generate.mjs. Do not edit by hand. -->
   <header class="app-header">
     <div class="wrap header-row">
-      <a class="logo" href="/"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3-1 5-3 7-6l7-9a2 2 0 0 1 3 3l-9 7c-3 2-5 4-6 7"/><path d="M14 7l3 3"/></svg><span>Inkwell</span></a>
+      <a class="logo" href="/"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3-1 5-3 7-6l7-9a2 2 0 0 1 3 3l-9 7c-3 2-5 4-6 7"/><path d="M14 7l3 3"/></svg><span>SignLocally</span></a>
       <nav class="nav">
         <a href="/sign-pdf/" data-app-href="/sign-pdf/">Sign a document</a>
         <a href="/verify-pdf/" data-app-href="/verify-pdf/">Verify</a>
@@ -35,7 +35,7 @@
   <main>
     <article class="wrap article">
       <header class="article-head">
-        <p class="crumbs"><a href="/">Inkwell</a> › Electronic vs digital signature</p>
+        <p class="crumbs"><a href="/">SignLocally</a> › Electronic vs digital signature</p>
         <h1>Electronic signature vs digital signature</h1>
         <p class="lead">People use the two terms as if they meant the same thing, but they do not. An electronic signature shows that you agreed. A digital signature uses cryptography to prove the document was not changed and, with a certificate, who signed it.</p>
         <div class="row"><a class="btn btn-primary btn-lg" href="/sign-pdf/" data-app-href="/sign-pdf/">Sign a document — free</a></div><ul class="type-chips" aria-label="Supported file types"><li class="chip-pdf">PDF</li><li class="chip-word">Word</li><li class="chip-img">JPG</li><li class="chip-img">PNG</li><li class="chip-img">WebP</li></ul>
@@ -44,7 +44,7 @@
       <section><h2>Electronic signature</h2><p>An electronic signature is any electronic sign of agreement: a drawn signature placed on a PDF, a typed name, or a click on “I agree”. Many countries accept electronic signatures for most everyday documents, such as under the ESIGN Act and UETA in the US and the eIDAS regulation in the EU.</p><p>On its own, a signature image does not stop someone from editing the document afterwards. That is why services add audit trails and tamper protection.</p></section><div class="ad-slot" data-ad-slot="article-mid"></div>
 <section><h2>Digital signature</h2><p>A digital signature is a cryptographic calculation over the document’s exact bytes, made with a private key. Anyone with the matching public key can check that the document has not changed by even one character. When the key belongs to a certificate issued by a trusted authority, the signature also identifies the signer. PDF readers show this as “Signed by…”.</p></section>
 <section><h2>Side by side</h2><table><thead><tr><th></th><th>Electronic signature</th><th>Digital signature</th></tr></thead><tbody><tr><td>What it is</td><td>A mark of agreement (image, typed name, click)</td><td>A cryptographic proof over the file</td></tr><tr><td>Detects changes</td><td>Not by itself</td><td>Yes, any change breaks it</td></tr><tr><td>Proves identity</td><td>Only with extra checks (email, ID)</td><td>Yes, when backed by a trusted certificate</td></tr><tr><td>Typical use</td><td>Everyday contracts, forms, agreements</td><td>Regulated, high-value or government documents</td></tr></tbody></table></section>
-<section><h2>Where Inkwell fits</h2><p>Inkwell creates an <b>electronic signature</b> (your drawn, typed or uploaded signature on the page) and can add a <b>tamper seal</b>: a SHA-256 hash signed with an ECDSA key that lives in your browser. The seal lets anyone check on the <a href="/verify-pdf/">Verify page</a> that the file has not changed since it was sealed. Because the key is created on your device rather than issued by an authority, the seal does not prove who you are.</p></section>
+<section><h2>Where SignLocally fits</h2><p>SignLocally creates an <b>electronic signature</b> (your drawn, typed or uploaded signature on the page) and can add a <b>tamper seal</b>: a SHA-256 hash signed with an ECDSA key that lives in your browser. The seal lets anyone check on the <a href="/verify-pdf/">Verify page</a> that the file has not changed since it was sealed. Because the key is created on your device rather than issued by an authority, the seal does not prove who you are.</p></section>
 <section><h2>Which one do you need?</h2><p>For most everyday paperwork, such as rental agreements, offer letters, school and club forms, an electronic signature is what is asked for. If a bank, court or government office specifies a qualified or certificate-based digital signature, use a provider that issues certificates. When unsure, ask whoever requested the signature.</p></section>
       <section class="faq"><h2>Questions</h2><details><summary>Is a scanned signature an electronic signature?</summary><p>Yes. A picture of your handwritten signature placed on a document is a common form of electronic signature.</p></details><details><summary>Is this legal advice?</summary><p>No. Rules vary by country and document type. Check with the person requesting the signature or a qualified lawyer.</p></details></section>
       <section class="cta-band small-band"><h2>Sign your document now</h2><p class="muted">Free and private. Your file never leaves your device.</p><a class="btn btn-primary btn-lg" href="/sign-pdf/" data-app-href="/sign-pdf/">Sign a document — free</a></section>
@@ -54,7 +54,7 @@
   </main>
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <div class="footer-brand"><a class="logo" href="/"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3-1 5-3 7-6l7-9a2 2 0 0 1 3 3l-9 7c-3 2-5 4-6 7"/><path d="M14 7l3 3"/></svg><span>Inkwell</span></a><p class="small muted">Sign PDFs, Word files and images privately in your browser. Your files are never uploaded.</p></div>
+      <div class="footer-brand"><a class="logo" href="/"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3-1 5-3 7-6l7-9a2 2 0 0 1 3 3l-9 7c-3 2-5 4-6 7"/><path d="M14 7l3 3"/></svg><span>SignLocally</span></a><p class="small muted">Sign PDFs, Word files and images privately in your browser. Your files are never uploaded.</p></div>
       <nav class="footer-links" aria-label="Footer">
         <a href="/sign-pdf/" data-app-href="/sign-pdf/">Sign a document</a>
         <a href="/verify-pdf/" data-app-href="/verify-pdf/">Verify a signed PDF</a>
