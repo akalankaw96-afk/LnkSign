@@ -177,7 +177,6 @@ async function openPdfBytes(bytes, name, source) {
   badge.classList.toggle('is-img', isImg);
   $('#finish-label').textContent = isImg ? `Finish & download ${ext}` : 'Finish & download PDF';
   $('#image-note').hidden = !isImg;
-  $('#opt-audit').closest('label').hidden = isImg;
   $('#view-editor').classList.toggle('is-image', isImg);
   $('#palette-title').textContent = isImg ? 'Drag a field onto the image' : 'Drag a field onto the page';
   show('editor');
@@ -972,20 +971,13 @@ $('#finish').addEventListener('click', async () => {
     const now = new Date();
     const signedAt = now.toISOString();
     const signer = signerName();
-    const originalHash = await sha256Hex(state.bytes);
     const useSeal = $('#opt-seal').checked;
     const counts = {};
     for (const f of state.fields) counts[f.type] = (counts[f.type] || 0) + 1;
     const fieldSummary = Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(' · ');
-    // Photos: the PDF copy is just the signed photo, with no signing certificate page.
-    const audit = $('#opt-audit').checked && state.source.kind !== 'image' ? {
-      fileName: state.fileName, signer, signedAt,
-      signedAtLocal: now.toLocaleString(),
-      pageCount: state.viewports.length, fieldSummary, originalHash, seal: useSeal,
-      fields: state.fields.map((f) => ({ page: f.page, type: f.type, text: IMAGE_TYPES.has(f.type) ? '' : f.type === 'checkbox' ? (f.value ? 'checked' : 'unchecked') : f.value })),
-    } : null;
 
-    let bytes = await buildSignedPdf({ bytes: state.bytes, fields: state.fields, viewports: state.viewports, audit });
+    // No signing certificate page: the download is the document with just the fields added.
+    let bytes = await buildSignedPdf({ bytes: state.bytes, fields: state.fields, viewports: state.viewports, audit: null });
     let seal = null;
     if (useSeal) ({ bytes, seal } = await sealPdf(bytes, { signer, signedAt }));
     const hash = seal ? seal.hash : await sha256Hex(bytes);
@@ -1010,8 +1002,8 @@ $('#finish').addEventListener('click', async () => {
       ['Signed at', now.toLocaleString()],
       ['Fields', fieldSummary],
       ...(state.source.kind === 'image'
-        ? [['Files', `Signed image + PDF copy${audit ? ' (with audit page)' : ''}`]]
-        : [['Pages', `${state.viewports.length}${audit ? ' + 1 audit page' : ''}`]]),
+        ? [['Files', 'Signed image + PDF copy']]
+        : [['Pages', `${state.viewports.length}`]]),
       ['Tamper seal', seal ? `ECDSA P-256 · key ${seal.keyId}${state.source.kind === 'image' ? ' (PDF copy)' : ''}` : 'Off'],
       ['File size', `${(main.blob.size / 1024).toFixed(0)} KB`],
     ];

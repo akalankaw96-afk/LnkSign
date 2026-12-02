@@ -25,7 +25,6 @@ open your browser's developer tools, watch the Network tab, and sign a document.
   your real signature with the white background removed automatically
 - **Tamper seal (optional):** a SHA-256 hash signed with an ECDSA key that lives in your browser.
   Anyone can check on the [Verify page](https://app.signlocally.com/verify-pdf/) that a sealed PDF hasn't changed
-- **Audit page (optional):** signer, time, fields placed and the original file's hash
 - **Works on phones:** iPhone, Android, tablets and desktop, in any modern browser
 
 ## How it works
@@ -119,7 +118,7 @@ verify-pdf/index.html seal checker
 src/main.js           tool: state, views, field placement, export flow
 src/docx.js           read and sign .docx files
 src/imageDoc.js       image → one-page PDF, and signed-image export
-src/exportPdf.js      writes fields + audit page with pdf-lib
+src/exportPdf.js      writes the placed fields with pdf-lib
 src/seal.js           SHA-256 / ECDSA seal and verification
 src/signaturePad.js   drawing pad (no dependency)
 src/imageUtils.js     trim, background removal, typed signatures

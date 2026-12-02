@@ -28,7 +28,7 @@ export const home = {
     ['\u{1F4F1}', 'Made for phones too', 'Sign with your finger on iPhone or Android. No app to install.'],
     ['\u{1F4BE}', 'Remembers your signature', 'Optional. Saved only in your browser, so next time takes seconds.'],
     ['\u{1F512}', 'Tamper seal', 'Anyone can check later that your signed PDF has not been changed.'],
-    ['\u{1F9FE}', 'Signing record', 'An optional last page showing who signed, when, and what was added.'],
+    ['\u{1F4C4}', 'No extra pages', 'You get your document back with just your signature added. No watermark, no cover page.'],
   ],
   // [title, text]
   steps: [
@@ -183,7 +183,7 @@ export const pages = [
     ],
     sections: [
       { h2: 'Same quality, same format', html: '<p>The signature is drawn onto the original pixels, so the result has the same size and quality as your photo. JPG stays JPG; PNG and WebP are saved as PNG. Photos from phones are turned the right way up automatically.</p>' },
-      { h2: 'When to use the PDF copy', html: '<p>Many offices prefer documents as PDF. The PDF copy can also carry the optional audit page and tamper seal, which lets anyone check later that the file has not been changed.</p>' },
+      { h2: 'When to use the PDF copy', html: '<p>Many offices prefer documents as PDF. The PDF copy can also carry the optional tamper seal, which lets anyone check later that the file has not been changed.</p>' },
     ],
     faq: [
       { q: 'Which image types are supported?', a: 'JPG, PNG and WebP, up to 50 MB. Very large photos are scaled to 6,000 pixels on the longest side.' },
