@@ -15,7 +15,7 @@
   <meta name="theme-color" content="#2741C4" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use it offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Once the signing page has loaded, you can disconnect from the internet and sign as many PDFs as you like."}},{"@type":"Question","name":"Where is my saved signature stored?","acceptedAnswer":{"@type":"Answer","text":"If you tick “Remember on this device”, the signature image is stored in your browser on this device. Clear your browser data to remove it."}},{"@type":"Question","name":"Is the code open source?","acceptedAnswer":{"@type":"Answer","text":"The project is designed to be published openly so anyone can check that files are never sent anywhere."}}]}</script>
   
   <script type="module" src="/src/site.js"></script>
@@ -26,11 +26,12 @@
     <div class="wrap header-row">
       <a class="logo" href="/"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3-1 5-3 7-6l7-9a2 2 0 0 1 3 3l-9 7c-3 2-5 4-6 7"/><path d="M14 7l3 3"/></svg><span>SignLocally</span></a>
       <nav class="nav">
-        <a href="/sign-pdf/" data-app-href="/sign-pdf/">Sign a document</a>
-        <a href="/verify-pdf/" data-app-href="/verify-pdf/">Verify</a>
+        <a href="/#how">How it works</a>
         <a href="/guides/electronic-vs-digital-signature/">Guides</a>
+        <a href="/verify-pdf/" data-app-href="/verify-pdf/">Check a signed PDF</a>
+        <a href="/#faq">FAQ</a>
       </nav>
-      <a class="btn btn-primary" href="/sign-pdf/" data-app-href="/sign-pdf/">Sign a document — free</a>
+      <a class="btn btn-primary header-cta" href="/sign-pdf/" data-app-href="/sign-pdf/"><span class="long">Sign a document</span><span class="short">Sign now</span></a>
     </div>
   </header>
   <main>

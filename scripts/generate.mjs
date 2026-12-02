@@ -100,7 +100,7 @@ function layout(page, body, extraHead = '') {
   <meta name="theme-color" content="#2741C4" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet" />
   ${extraHead}
   ${ANALYTICS}
   <script type="module" src="/src/site.js"></script>
@@ -111,11 +111,12 @@ function layout(page, body, extraHead = '') {
     <div class="wrap header-row">
       <a class="logo" href="/">${ICON}<span>${esc(config.name)}</span></a>
       <nav class="nav">
-        <a href="${APP}/sign-pdf/" data-app-href="/sign-pdf/">Sign a document</a>
-        <a href="${APP}/verify-pdf/" data-app-href="/verify-pdf/">Verify</a>
+        <a href="/#how">How it works</a>
         <a href="/guides/electronic-vs-digital-signature/">Guides</a>
+        <a href="${APP}/verify-pdf/" data-app-href="/verify-pdf/">Check a signed PDF</a>
+        <a href="/#faq">FAQ</a>
       </nav>
-      <a class="btn btn-primary" href="${APP}/sign-pdf/" data-app-href="/sign-pdf/">Sign a document \u2014 free</a>
+      <a class="btn btn-primary header-cta" href="${APP}/sign-pdf/" data-app-href="/sign-pdf/"><span class="long">Sign a document</span><span class="short">Sign now</span></a>
     </div>
   </header>
   <main>
@@ -140,28 +141,99 @@ ${body}
 `;
 }
 
+const ARROW = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const LOCK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const svg = (d) => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const appLink = (cls, inner) => `<a class="${cls}" href="${APP}/sign-pdf/" data-app-href="/sign-pdf/">${inner}</a>`;
+
+function heroPreview() {
+  return `<div class="hp-preview" aria-hidden="true">
+          <div class="hp-doc">
+            <b class="hp-doc-title">Rental Agreement</b>
+            <i style="width:100%"></i><i style="width:92%"></i><i style="width:96%"></i><i style="width:70%"></i>
+            <i class="gap" style="width:88%"></i><i style="width:94%"></i><i style="width:60%"></i>
+            <div class="hp-sign-row">
+              <div class="hp-sig"><div class="hp-sig-box">Priya Silva<span></span></div><small>Tenant signature</small></div>
+              <div class="hp-date"><div>1 Dec 2026</div><small>Date</small></div>
+            </div>
+          </div>
+          <div class="hp-chip-add"><small>Add</small><span class="on">+ Signature</span><span>+ Date</span><span>+ Initials</span></div>
+          <div class="hp-chip-done"><span class="ok">${svg('<path d="M5 12l5 5L20 7"/>')}</span><span><b>Signed and ready</b><small>Rental_Agreement_signed.pdf</small></span></div>
+        </div>`;
+}
+
 function renderHome(p) {
-  const body = `    <section class="wrap hero-band">
-      <div class="hero-text">
-        <h1>${esc(p.h1)}</h1>
-        <p>${fill(p.lead)}</p>
-        <div class="row">${cta()}</div>
-        ${typeChips()}
-        <ul class="ticks"><li>No upload</li><li>No account</li><li>No watermark</li><li>Works offline</li></ul>
+  const trustItems = [
+    ['green', svg('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'), 'Nothing uploaded', 'Your browser does the work'],
+    ['blue', svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/>'), 'No account', 'No email, no password'],
+    ['amber', svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 15l6-6"/>'), 'No watermark', 'Clean, professional files'],
+    ['violet', svg('<path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/><path d="M3 3l18 18"/>'), 'Works offline', 'Once the page has loaded'],
+  ];
+  const types = [
+    ['pdf', 'PDF', 'A PDF', 'Contracts, forms, leases, offer letters. Put your signature exactly where it goes.', 'Contracts, forms, leases', 'Sign a PDF'],
+    ['word', 'DOCX', 'A Word file', 'Sign a .docx and get a .docx back, ready to send or keep editing.', 'Get a signed .docx back', 'Sign a Word file'],
+    ['img', 'JPG', 'A photo or scan', 'Took a picture of a paper form? Sign it and get the image back, plus a PDF copy.', 'A picture of a paper form', 'Sign a photo'],
+  ];
+  const stepArt = [
+    `<div class="art-drop">${svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6"/><path d="M9 14l3-3 3 3"/>')}<span>Choose a file</span></div>`,
+    `<div class="art-sig"><span>Priya Silva</span><i></i></div>`,
+    `<div class="art-done"><span class="ok">${svg('<path d="M5 12l5 5L20 7"/>')}</span><span class="btnish">Download signed PDF</span></div>`,
+  ];
+  const body = `    <section class="hp-hero">
+      <div class="wrap hp-hero-row">
+        <div class="hp-hero-text">
+          <span class="hp-pill">${LOCK} Your file never leaves your device</span>
+          <h1>${esc(p.h1)} <span class="accent">${esc(p.h1Accent)}</span></h1>
+          <p class="hp-lead">${fill(p.lead)}</p>
+          <div class="hp-ctas">
+            ${appLink('btn btn-primary btn-hero', `Sign a document now ${ARROW}`)}
+            <a class="btn btn-hero-2" href="#how">See how it works</a>
+          </div>
+          <ul class="hp-ticks"><li>PDF, Word, JPG, PNG</li><li>Phone and computer</li><li>No account</li></ul>
+        </div>
+        ${heroPreview()}
       </div>
     </section>
     <section class="wrap">
-      <h2>How it works</h2>
-      <ol class="steps">${p.steps.map((s, i) => `<li><b>Step ${i + 1}</b><span>${fill(s)}</span></li>`).join('')}</ol>
+      <ul class="hp-trust">${trustItems.map(([c, i, t, d]) => `<li><span class="ic ${c}">${i}</span><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ul>
+    </section>
+    <section class="wrap hp-section">
+      <div class="hp-head"><h2>What do you want to sign?</h2><p>Pick your file type. You get the same type back, signed.</p></div>
+      <div class="hp-types">${types.map(([k, ext, t, d, short, go]) => appLink(`hp-type type-${k}`, `<span class="hp-ficon">${ext}</span><span class="hp-type-text"><b>${t}</b><span class="long">${d}</span><span class="short">${short}</span></span><span class="hp-go">${go} →</span>`)).join('')}</div>
+    </section>
+    <section class="wrap hp-section" id="how">
+      <div class="hp-head"><h2>Three steps. About a minute.</h2><p>If you can sign on paper, you can do this.</p></div>
+      <ol class="hp-steps">${p.steps.map(([t, d], i) => `<li><div class="hp-art">${stepArt[i] || ''}</div><div class="hp-step-text"><span class="num">${i + 1}</span><span><small>Step ${i + 1}</small><b>${esc(t)}</b><span>${esc(d)}</span></span></div></li>`).join('')}</ol>
+      <div class="hp-center">${appLink('btn btn-primary btn-hero', 'Try it now – it’s free')}</div>
     </section>
     <div class="wrap">${ad('home-mid')}</div>
-    <section class="wrap">
-      <h2>Features</h2>
-      <div class="feature-grid">${p.features.map(([t, d]) => `<div class="feature"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
+    <section class="wrap hp-section">
+      <div class="hp-private">
+        <div class="hp-private-text">
+          <span class="eyebrow-light">Why it’s private</span>
+          <h2>Most signing sites upload your document. We don’t.</h2>
+          <p>Your contract, your ID, your bank form: they stay on your device. The signing happens inside your browser, so there is no server that ever sees the file. Turn off your Wi-Fi after the page loads and it still works.</p>
+        </div>
+        <div class="hp-flows">
+          <div class="flow bad"><small>Typical online signing site</small><div><span class="tag">Your file</span><span class="arr">→ upload →</span><span class="tag red">Their server</span><span class="arr">→</span><span class="tag">Back to you</span></div></div>
+          <div class="flow good"><small>${esc(config.name)}</small><div><span class="tag">Your file</span><span class="arr">→ signed on your device →</span><span class="tag">✓ Done</span></div></div>
+        </div>
+      </div>
     </section>
-    <div class="wrap">${relatedBlock(p.related)}${faqBlock(p.faq)}</div>
-    <div class="wrap">${ad('home-bottom')}</div>
-    <div class="wrap"><section class="cta-band"><h2>Ready to sign?</h2><p class="muted">Free, private, and done in under a minute.</p>${cta()}</section></div>`;
+    <section class="wrap hp-section">
+      <div class="hp-head"><h2>Everything a form asks for</h2></div>
+      <div class="hp-features">${p.features.map(([icon, t, d]) => `<div class="hp-feature"><span class="emoji" aria-hidden="true">${icon}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
+    </section>
+    <section class="wrap hp-section hp-faq" id="faq">
+      <div class="hp-faq-head"><h2>Questions</h2><p>Something else? Email <a href="mailto:hello@signlocally.com">hello@signlocally.com</a></p></div>
+      <div class="hp-faq-list">${p.faq.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(f.q)}</summary><p>${fill(f.a)}</p></details>`).join('')}</div>
+    </section>
+    <section class="wrap hp-section">
+      <div class="hp-final">
+        <div><h2>Got a document waiting?</h2><p>Sign it now. It takes about a minute, and it never leaves your device.</p></div>
+        ${appLink('btn btn-hero btn-white', 'Sign a document now →')}
+      </div>
+    </section>`;
   const ld = jsonLd({
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
@@ -172,7 +244,7 @@ function renderHome(p) {
     description: p.description,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   }) + faqLd(p.faq);
-  return layout(p, body, ld);
+  return layout(p, body, ld).replace('<body class="site">', '<body class="site hp-page">');
 }
 
 function renderArticle(p, { ads = true } = {}) {

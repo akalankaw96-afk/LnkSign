@@ -746,6 +746,7 @@ $('#sig-use').addEventListener('click', async () => {
 
 function updateSigPreviews() {
   for (const kind of ['signature', 'initials']) {
+    for (const b of $$(`[data-remove-sig="${kind}"]`)) b.hidden = !state.sig[kind];
     const box = $(`#preview-${kind}`);
     box.innerHTML = '';
     if (state.sig[kind]) {
@@ -754,7 +755,7 @@ function updateSigPreviews() {
       img.alt = `Saved ${kind}`;
       box.append(img);
     } else {
-      box.innerHTML = `<span class="muted small">${kind === 'initials' ? 'Initials not created' : 'Not created yet'}</span>`;
+      box.innerHTML = '<span class="muted small">Not created yet</span>';
     }
   }
   refreshWordSig();
@@ -772,6 +773,20 @@ function refreshWordSig() {
 }
 
 $$('[data-edit-sig]').forEach((b) => b.addEventListener('click', () => openSigModal(b.dataset.editSig)));
+// Remove a saved signature or initials from this device.
+$$('[data-remove-sig]').forEach((b) => b.addEventListener('click', () => {
+  const kind = b.dataset.removeSig;
+  state.sig[kind] = null;
+  store.setSignature(kind, null);
+  updateSigPreviews();
+  const placed = state.fields.filter((f) => f.type === kind).length;
+  const what = kind === 'initials' ? 'Initials' : 'Signature';
+  toast(placed
+    ? `${what} removed from this device. Copies already on the page stay until you delete them.`
+    : `${what} removed from this device.`);
+}));
+// Tapping a saved signature or initials adds it to the current page.
+$$('[data-add-sig]').forEach((b) => b.addEventListener('click', () => addField(b.dataset.addSig)));
 $('#nav-signatures').addEventListener('click', () => openSigModal('signature'));
 
 /* ---------------- Word (.docx) ---------------- */
