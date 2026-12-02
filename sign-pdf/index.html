@@ -126,7 +126,7 @@
           <span class="eyebrow">On export</span>
           <label class="opt"><input type="checkbox" id="opt-seal" checked /><span><b>Add tamper seal</b><small>SHA-256 + ECDSA, verifiable later</small></span></label>
           <label class="opt"><input type="checkbox" id="opt-audit" checked /><span><b>Append audit page</b><small>Signer, time, fields and hash</small></span></label>
-          <p class="note" id="image-note" hidden>For images, the seal and audit page go in the PDF copy. The signed image itself has neither.</p>
+          <p class="note" id="image-note" hidden>For photos, the tamper seal goes in the PDF copy. The signed photo itself has no seal.</p>
         </div>
       </aside>
     </div>
@@ -223,7 +223,7 @@
         <div class="segmented" role="tablist">
           <button type="button" role="tab" data-tab="draw" aria-selected="true">Draw</button>
           <button type="button" role="tab" data-tab="type" aria-selected="false">Type</button>
-          <button type="button" role="tab" data-tab="upload" aria-selected="false">Upload image</button>
+          <button type="button" role="tab" data-tab="upload" aria-selected="false">From a photo</button>
         </div>
         <div class="kind-switch" role="tablist">
           <button type="button" role="tab" data-kind="signature" aria-selected="true">Signature</button>
@@ -259,13 +259,38 @@
         </div>
 
         <div class="tab-panel" data-panel="upload" hidden>
-          <label for="sig-file" class="dropzone small-drop" id="sig-drop">
-            <strong>Choose a PNG or JPG of your signature</strong>
-            <span class="muted small">Dark ink on white paper works best</span>
-          </label>
-          <input type="file" id="sig-file" accept="image/png,image/jpeg,image/webp" hidden />
-          <label class="opt-inline"><input type="checkbox" id="remove-bg" checked /> Remove white background</label>
-          <div class="upload-preview" id="upload-preview"></div>
+          <div id="photo-empty" class="photo-empty">
+            <label for="sig-file" class="dropzone small-drop" id="sig-drop">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>
+              <strong>Take or choose a photo of your signature</strong>
+              <span class="muted small">We turn it into a clean digital signature. The photo stays on your device.</span>
+            </label>
+            <ul class="photo-tips">
+              <li>Sign on plain white paper with a dark pen</li>
+              <li>Lay it flat in good light, without shadows</li>
+              <li>Get close, so the signature fills most of the photo</li>
+            </ul>
+          </div>
+          <input type="file" id="sig-file" accept="image/*" hidden />
+          <div id="photo-result" class="photo-result" hidden>
+            <div class="photo-compare">
+              <figure><div class="photo-before"><img id="photo-before" alt="Your photo" /></div><figcaption>Your photo</figcaption></figure>
+              <span class="photo-arrow" aria-hidden="true">&rarr;</span>
+              <figure><div class="upload-preview" id="upload-preview"></div><figcaption>Your digital signature</figcaption></figure>
+            </div>
+            <p class="photo-msg" id="photo-msg" hidden></p>
+            <div class="photo-controls">
+              <div class="photo-inks" role="radiogroup" aria-label="Ink colour">
+                <button type="button" class="photo-ink active" data-photo-ink="original" aria-label="Original pen colour">Original</button>
+                <button type="button" class="photo-ink swatch" data-photo-ink="black" style="background:#111111" aria-label="Black ink"></button>
+                <button type="button" class="photo-ink swatch" data-photo-ink="navy" style="background:#1A2350" aria-label="Navy ink"></button>
+                <button type="button" class="photo-ink swatch" data-photo-ink="blue" style="background:#1D4ED8" aria-label="Blue ink"></button>
+              </div>
+              <label class="small strong photo-strength">Clean-up <span class="muted">less</span><input type="range" id="photo-strength" min="0.6" max="1.6" step="0.1" value="1" /><span class="muted">more</span></label>
+              <button type="button" class="btn btn-sm" id="photo-rotate">Rotate</button>
+              <label for="sig-file" class="btn btn-sm">Use another photo</label>
+            </div>
+          </div>
         </div>
 
         <label class="opt-inline"><input type="checkbox" id="remember-sig" checked /> Remember on this device</label>

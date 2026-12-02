@@ -613,3 +613,37 @@ button.sig-preview:hover { background: var(--accent-soft); }
 .link-btn.danger:hover { color: #8a1b12; }
 .sig-slot .sig-preview { min-width: 0; overflow: hidden; }
 .sig-slot .sig-preview img { max-width: 100%; }
+
+/* Signature from a photo */
+.photo-empty { display: flex; flex-direction: column; gap: 12px; }
+.photo-empty .dropzone svg { color: var(--accent); }
+.photo-tips { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+.photo-tips li::before { content: '\2713'; color: var(--ok); font-weight: 700; margin-right: 6px; }
+.photo-result { display: flex; flex-direction: column; gap: 12px; }
+.photo-compare { display: flex; align-items: center; gap: 12px; }
+.photo-compare figure { margin: 0; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.photo-compare figure:first-child { flex: 0 0 34%; }
+.photo-compare figcaption { font-size: 12px; font-weight: 600; color: var(--muted-2); }
+.photo-before { height: 130px; border-radius: 10px; background: #eef0f5; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.photo-before img { max-width: 100%; max-height: 100%; transition: transform .15s; }
+.photo-arrow { font-size: 22px; color: var(--muted-2); flex: 0 0 auto; }
+.photo-result .upload-preview { height: 130px; min-height: 0; padding: 8px; border: 1px solid var(--line-2); }
+.photo-result .upload-preview img { max-height: 100%; max-width: 100%; }
+.photo-msg { margin: 0; font-size: 13px; line-height: 1.5; color: #6b4a0e; background: #fff7e8; border: 1px solid #f3d9a4; border-radius: 8px; padding: 8px 10px; }
+.photo-controls { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+.photo-inks { display: flex; gap: 8px; align-items: center; }
+.photo-ink { height: 32px; border-radius: 999px; border: 1px solid var(--line-2); background: #fff; font-size: 13px; font-weight: 600; padding: 0 12px; }
+.photo-ink.swatch { width: 32px; padding: 0; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--line-2); }
+.photo-ink.active { box-shadow: 0 0 0 2px var(--accent); border-color: #fff; }
+.photo-ink:not(.swatch).active { background: var(--accent-soft); color: var(--accent); }
+.photo-strength { display: inline-flex; align-items: center; gap: 6px; }
+.photo-strength input { width: 110px; accent-color: var(--accent); }
+.photo-controls label.btn { cursor: pointer; }
+@media (max-width: 700px) {
+  .photo-compare { flex-direction: column; align-items: stretch; }
+  .photo-compare figure:first-child { flex: none; }
+  .photo-before { height: 90px; }
+  .photo-arrow { display: none; }
+  .photo-result .upload-preview { height: 110px; }
+  .photo-controls .btn { flex: 1 1 auto; justify-content: center; }
+}

@@ -1,7 +1,7 @@
 import './style.css';
 import { pdfjsLib } from './pdfjs.js';
 import { createSignaturePad } from './signaturePad.js';
-import { trimCanvas, removeWhiteBackground, loadImage, fileToDataUrl, textToSignature, imageSize } from './imageUtils.js';
+import { loadImage, fileToDataUrl, textToSignature, imageSize, photoToSignature } from './imageUtils.js';
 import { buildSignedPdf } from './exportPdf.js';
 import { sealPdf, stripSeal, sha256Hex } from './seal.js';
 import { store } from './storage.js';
@@ -177,6 +177,7 @@ async function openPdfBytes(bytes, name, source) {
   badge.classList.toggle('is-img', isImg);
   $('#finish-label').textContent = isImg ? `Finish & download ${ext}` : 'Finish & download PDF';
   $('#image-note').hidden = !isImg;
+  $('#opt-audit').closest('label').hidden = isImg;
   $('#view-editor').classList.toggle('is-image', isImg);
   $('#palette-title').textContent = isImg ? 'Drag a field onto the image' : 'Drag a field onto the page';
   show('editor');
@@ -602,7 +603,7 @@ document.addEventListener('keydown', (e) => {
 /* ---------------- Signature modal ---------------- */
 const modal = $('#sig-modal');
 const pad = createSignaturePad($('#pad'));
-const sigUI = { tab: 'draw', kind: 'signature', ink: '#1A2350', font: 'Dancing Script', uploadImg: null, uploadData: null, resolve: null, replace: false };
+const sigUI = { tab: 'draw', kind: 'signature', ink: '#1A2350', font: 'Dancing Script', uploadImg: null, uploadData: null, photo: { ink: 'original', strength: 1, rotate: 0 }, resolve: null, replace: false };
 
 function initialsOf(name) {
   return name.trim().split(/\s+/).filter(Boolean).map((p) => p[0].toUpperCase()).join('').slice(0, 3);
@@ -649,42 +650,69 @@ $('#pad-undo').addEventListener('click', () => pad.undo());
 $('#type-name').addEventListener('input', updateFontChoices);
 $$('#font-choices button').forEach((b) => b.addEventListener('click', () => { sigUI.font = b.dataset.font; updateFontChoices(); }));
 
-async function processUpload() {
+/* Photo of a signature -> clean digital signature */
+function resetPhoto() {
+  sigUI.uploadImg = null;
+  sigUI.uploadData = null;
+  sigUI.photo.rotate = 0;
+  $('#upload-preview').innerHTML = '';
+  $('#photo-result').hidden = true;
+  $('#photo-empty').hidden = false;
+}
+
+let photoTimer = 0;
+function processUpload() {
   if (!sigUI.uploadImg) return;
-  const img = sigUI.uploadImg;
-  const scale = Math.min(1, 1200 / Math.max(img.naturalWidth, img.naturalHeight));
-  const c = document.createElement('canvas');
-  c.width = Math.round(img.naturalWidth * scale);
-  c.height = Math.round(img.naturalHeight * scale);
-  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-  if ($('#remove-bg').checked) removeWhiteBackground(c);
-  const t = trimCanvas(c, 6);
-  sigUI.uploadData = t ? t.toDataURL('image/png') : null;
+  const { ink, strength, rotate } = sigUI.photo;
+  const { dataUrl, inkShare } = photoToSignature(sigUI.uploadImg, { ink, strength, rotate });
+  sigUI.uploadData = dataUrl;
   const prev = $('#upload-preview');
   prev.innerHTML = '';
-  if (sigUI.uploadData) {
+  const msg = $('#photo-msg');
+  msg.hidden = true;
+  if (dataUrl) {
     const i = document.createElement('img');
-    i.src = sigUI.uploadData;
-    i.alt = 'Uploaded signature preview';
+    i.src = dataUrl;
+    i.alt = 'Your digital signature';
     prev.append(i);
+    if (inkShare > 0.2) {
+      msg.textContent = 'This picks up more than a signature. Try plain paper, move closer, or slide Clean-up towards "more".';
+      msg.hidden = false;
+    }
   } else {
-    prev.innerHTML = '<span class="muted small">Nothing visible was found in that image.</span>';
+    prev.innerHTML = '<span class="muted small">No signature found</span>';
+    msg.textContent = 'We couldn\u2019t find a signature. Try a darker pen, more light, or slide Clean-up towards "less".';
+    msg.hidden = false;
   }
+  $('#photo-before').style.transform = `rotate(${rotate}deg)`;
 }
+const reprocess = () => { clearTimeout(photoTimer); photoTimer = setTimeout(processUpload, 60); };
+
 setupFileDrop($('#sig-drop'), $('#sig-file'), async (file) => {
-  if (!file.type.startsWith('image/')) return toast('Please choose an image file.');
+  if (!file.type.startsWith('image/') && !/\.(jpe?g|png|webp)$/i.test(file.name)) return toast('Please choose a photo (JPG or PNG).');
   try {
-    sigUI.uploadImg = await loadImage(await fileToDataUrl(file));
-    await processUpload();
-  } catch (err) { toast(err.message); }
+    const url = await fileToDataUrl(file);
+    sigUI.uploadImg = await loadImage(url);
+  } catch {
+    return toast(/hei[cf]/i.test(file.name) ? 'This photo format (HEIC) isn\u2019t supported. Share it as JPG, or take the photo from this page.' : 'Could not read that photo.');
+  }
+  sigUI.photo.rotate = 0;
+  $('#photo-before').src = sigUI.uploadImg.src;
+  $('#photo-empty').hidden = true;
+  $('#photo-result').hidden = false;
+  processUpload();
 });
-$('#remove-bg').addEventListener('change', processUpload);
+$$('[data-photo-ink]').forEach((b) => b.addEventListener('click', () => {
+  sigUI.photo.ink = b.dataset.photoInk;
+  $$('[data-photo-ink]').forEach((x) => x.classList.toggle('active', x === b));
+  reprocess();
+}));
+$('#photo-strength').addEventListener('input', (e) => { sigUI.photo.strength = Number(e.target.value); reprocess(); });
+$('#photo-rotate').addEventListener('click', () => { sigUI.photo.rotate = (sigUI.photo.rotate + 90) % 360; processUpload(); });
 
 function openSigModal(kind = 'signature', replace = false) {
   sigUI.replace = replace;
-  sigUI.uploadImg = null;
-  sigUI.uploadData = null;
-  $('#upload-preview').innerHTML = '';
+  resetPhoto();
   if (!$('#type-name').value) $('#type-name').value = store.getName();
   modal.showModal();
   setKind(kind);
@@ -705,7 +733,7 @@ modal.addEventListener('cancel', (e) => { e.preventDefault(); closeSigModal(null
 $('#sig-clear').addEventListener('click', () => {
   if (sigUI.tab === 'draw') pad.clear();
   if (sigUI.tab === 'type') { $('#type-name').value = ''; updateFontChoices(); }
-  if (sigUI.tab === 'upload') { sigUI.uploadImg = null; sigUI.uploadData = null; $('#upload-preview').innerHTML = ''; }
+  if (sigUI.tab === 'upload') resetPhoto();
 });
 
 $('#sig-use').addEventListener('click', async () => {
@@ -721,7 +749,7 @@ $('#sig-use').addEventListener('click', async () => {
     data = await textToSignature(text, sigUI.font, sigUI.ink);
   } else {
     data = sigUI.uploadData;
-    if (!data) return toast('Choose an image first.');
+    if (!data) return toast('Choose a photo of your signature first.');
   }
   if (!data) return toast('Could not create the signature.');
   if (typedName) store.setName(typedName);
@@ -949,7 +977,8 @@ $('#finish').addEventListener('click', async () => {
     const counts = {};
     for (const f of state.fields) counts[f.type] = (counts[f.type] || 0) + 1;
     const fieldSummary = Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(' · ');
-    const audit = $('#opt-audit').checked ? {
+    // Photos: the PDF copy is just the signed photo, with no signing certificate page.
+    const audit = $('#opt-audit').checked && state.source.kind !== 'image' ? {
       fileName: state.fileName, signer, signedAt,
       signedAtLocal: now.toLocaleString(),
       pageCount: state.viewports.length, fieldSummary, originalHash, seal: useSeal,
