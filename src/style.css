@@ -647,3 +647,9 @@ button.sig-preview:hover { background: var(--accent-soft); }
   .photo-result .upload-preview { height: 110px; }
   .photo-controls .btn { flex: 1 1 auto; justify-content: center; }
 }
+
+/* Date format picker */
+.date-fmt { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.date-fmt select { height: 38px; flex: 1 1 auto; max-width: 200px; border: 1px solid var(--line-2); border-radius: 10px; padding: 0 10px; font: inherit; font-weight: 500; color: var(--ink); background: #fff; }
+@media (max-width: 900px) { .date-fmt select { font-size: 16px; } }
+.date-fmt span { white-space: nowrap; }

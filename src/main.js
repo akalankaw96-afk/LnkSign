@@ -329,8 +329,54 @@ $('#redo').addEventListener('click', redo);
 const uid = () => Math.random().toString(36).slice(2, 10);
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
-function today() {
-  return new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+/* ---------------- Date format ---------------- */
+const pad2 = (n) => String(n).padStart(2, '0');
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const DATE_FORMATS = {
+  auto: (d) => d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }),
+  'd MMM yyyy': (d) => `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`,
+  'd MMMM yyyy': (d) => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`,
+  'MMMM d, yyyy': (d) => `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`,
+  'dd/MM/yyyy': (d) => `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`,
+  'MM/dd/yyyy': (d) => `${pad2(d.getMonth() + 1)}/${pad2(d.getDate())}/${d.getFullYear()}`,
+  'dd.MM.yyyy': (d) => `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.${d.getFullYear()}`,
+  'yyyy-MM-dd': (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`,
+};
+let dateFormat = DATE_FORMATS[store.getDateFormat()] ? store.getDateFormat() : 'auto';
+const formatDate = (iso, fmt = dateFormat) => DATE_FORMATS[fmt](iso ? new Date(`${iso}T12:00:00`) : new Date());
+const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; };
+function today() { return formatDate(todayIso()); }
+
+/** Fill every date-format dropdown with today's date in each format. */
+function fillDateSelects() {
+  for (const sel of $$('[data-date-format]')) {
+    sel.innerHTML = '';
+    for (const key of Object.keys(DATE_FORMATS)) {
+      const o = document.createElement('option');
+      o.value = key;
+      const hint = { auto: ' (this device)', 'dd/MM/yyyy': ' (day/month)', 'MM/dd/yyyy': ' (month/day)', 'dd.MM.yyyy': ' (day.month)', 'yyyy-MM-dd': ' (year-month-day)' }[key] || '';
+      o.textContent = formatDate(null, key) + hint;
+      sel.append(o);
+    }
+    sel.value = dateFormat;
+  }
+}
+
+function setDateFormat(fmt) {
+  const old = dateFormat;
+  dateFormat = fmt;
+  store.setDateFormat(fmt);
+  for (const sel of $$('[data-date-format]')) sel.value = fmt;
+  // Re-format date fields the user hasn't typed over.
+  const changed = state.fields.filter((f) => f.type === 'date' && f.dateIso && f.value === formatDate(f.dateIso, old));
+  if (changed.length) {
+    pushHistory();
+    for (const f of changed) f.value = formatDate(f.dateIso);
+    renderFields();
+  }
+  // Word view: same rule for the date box.
+  const wd = $('#word-date-input');
+  if (wd && (!wd.value || wd.value === formatDate(todayIso(), old))) { wd.value = today(); renderWord(); }
 }
 
 function visibleCenter(pageIndex) {
@@ -361,6 +407,7 @@ async function addField(type, pageIndex = state.currentPage, at = null) {
   const center = at || visibleCenter(pageIndex);
   const field = {
     id: uid(), type, page: pageIndex, value,
+    dateIso: type === 'date' ? todayIso() : undefined,
     w, h,
     x: clamp(center.x - w / 2, 0, vp.width - w),
     y: clamp(center.y - h / 2, 0, vp.height - h),
@@ -1076,6 +1123,8 @@ $('#copy-hash').addEventListener('click', async () => {
 });
 
 /* ---------------- Boot ---------------- */
+fillDateSelects();
+$$('[data-date-format]').forEach((sel) => sel.addEventListener('change', () => setDateFormat(sel.value)));
 setupFileDrop($('#dropzone'), $('#pdf-input'), openFile);
 updateSigPreviews();
 rewriteLinks();

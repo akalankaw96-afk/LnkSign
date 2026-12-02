@@ -120,6 +120,7 @@
             <button type="button" draggable="true" data-field="checkbox">Checkbox</button>
           </div>
           <span class="muted small">Tip: click a field to add it to the current page.</span>
+          <label class="date-fmt"><span>Date format</span><select id="date-format" data-date-format aria-label="Date format"></select></label>
         </div>
 
         <div class="panel-block">
@@ -178,6 +179,7 @@
           <input type="text" id="word-name-input" class="text-input" placeholder="Your full name" autocomplete="name" aria-label="Your name" />
           <label class="opt"><input type="checkbox" id="word-add-date" checked /><span><b>Add the date</b></span></label>
           <input type="text" id="word-date-input" class="text-input" aria-label="Date text" />
+          <label class="date-fmt"><span>Date format</span><select id="word-date-format" data-date-format aria-label="Date format"></select></label>
         </div>
         <p class="small muted">Tip: type <b>{{signature}}</b>, <b>{{name}}</b> and <b>{{date}}</b> in your Word file before uploading, and each one is filled in exactly there.</p>
       </aside>

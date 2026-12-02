@@ -7,6 +7,7 @@ const LS = {
   initials: 'inkwell.initials',
   name: 'inkwell.name',
   recent: 'inkwell.recent',
+  dateFormat: 'inkwell.dateFormat',
 };
 
 function safeGet(key) {
@@ -22,6 +23,8 @@ function safeSet(key, value) {
 export const store = {
   getSignature: (kind) => safeGet(kind === 'initials' ? LS.initials : LS.sig),
   setSignature: (kind, dataUrl) => safeSet(kind === 'initials' ? LS.initials : LS.sig, dataUrl),
+  getDateFormat: () => safeGet(LS.dateFormat) || 'auto',
+  setDateFormat: (f) => safeSet(LS.dateFormat, f),
   getName: () => safeGet(LS.name) || '',
   setName: (n) => safeSet(LS.name, n),
   getRecent() {
