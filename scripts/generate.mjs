@@ -40,8 +40,8 @@ const byPath = Object.fromEntries(all.map((p) => [p.path, p]));
 
 const ICON = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3-1 5-3 7-6l7-9a2 2 0 0 1 3 3l-9 7c-3 2-5 4-6 7"/><path d="M14 7l3 3"/></svg>';
 
-function cta(label = 'Sign a document \u2014 free') {
-  return `<a class="btn btn-primary btn-lg" href="${APP}/sign-pdf/" data-app-href="/sign-pdf/">${esc(label)}</a>`;
+function cta(label = 'Sign a document \u2014 free', app = '/sign-pdf/') {
+  return `<a class="btn btn-primary btn-lg" href="${APP}${app}" data-app-href="${app}">${esc(label)}</a>`;
 }
 
 function typeChips() {
@@ -113,6 +113,7 @@ function renderTools(p) {
     <div class="wrap tools-body">
 ${groups}
       <p class="tools-none" id="tools-none" hidden>No tool matches that yet.</p>
+      <section class="tools-group tools-guides"><h2>How-to guides</h2><ul class="guide-links">${pages.filter((g) => g.app).map((g) => `<li><a href="${g.path}">${esc(g.h1)}</a></li>`).join('')}</ul></section>
       <p class="tools-soon"><b>Coming soon:</b> ${comingSoon.map(esc).join(' · ')}</p>
       <div class="tools-private">
         <span class="ticon green-dark">${TOOL_ICONS.check}</span>
@@ -306,12 +307,12 @@ function renderArticle(p, { ads = true } = {}) {
         <p class="crumbs"><a href="/">${esc(config.name)}</a> \u203a ${esc(p.nav || p.h1)}</p>
         <h1>${esc(p.h1)}</h1>
         <p class="lead">${fill(p.lead)}</p>
-        ${ads ? `<div class="row">${cta(p.cta)}</div>${typeChips()}` : ''}
+        ${ads ? `<div class="row">${cta(p.cta, p.app)}</div>${p.app ? '' : typeChips()}` : ''}
       </header>
       ${stepsBlock(p.steps)}
       ${sections}
       ${faqBlock(p.faq)}
-      ${ads ? `<section class="cta-band small-band"><h2>Sign your document now</h2><p class="muted">Free and private. Your file never leaves your device.</p>${cta(p.cta)}</section>` : ''}
+      ${ads ? `<section class="cta-band small-band"><h2>${esc(p.band || 'Sign your document now')}</h2><p class="muted">Free and private. Your file never leaves your device.</p>${cta(p.cta, p.app)}</section>` : ''}
       ${relatedBlock(p.related)}
       ${ads ? ad('article-bottom') : ''}
     </article>`;

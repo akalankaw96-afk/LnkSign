@@ -987,3 +987,7 @@ button.sig-preview:hover { background: var(--accent-soft); }
   .filter-btn { font-size: 11px; }
 }
 .ed-overlay:not(.tool-hide) .ov-box:not(:hover):not(.sel) { border-color: transparent; background: none; }
+.guide-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 20px; }
+.guide-links a { font-weight: 600; text-decoration: none; }
+.guide-links a:hover { text-decoration: underline; }
+@media (max-width: 860px) { .guide-links { grid-template-columns: 1fr; } }
