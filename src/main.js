@@ -9,6 +9,7 @@ import { toast, isPdf, setupFileDrop } from './ui.js';
 import { ensureHost, rewriteLinks } from './hosts.js';
 import { isImage, imageMime, loadImageFile, imageToPdf, renderSignedImage } from './imageDoc.js';
 import { isDocx, readDocx, signDocx } from './docx.js';
+import { takeHandOff } from './handoff.js';
 
 // The tool only runs on the app hostname (see site.config.js).
 ensureHost('app');
@@ -1024,7 +1025,7 @@ $('#finish').addEventListener('click', async () => {
     const fieldSummary = Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(' · ');
 
     // No signing certificate page: the download is the document with just the fields added.
-    let bytes = await buildSignedPdf({ bytes: state.bytes, fields: state.fields, viewports: state.viewports, audit: null });
+    let bytes = await buildSignedPdf({ bytes: state.bytes, fields: state.fields, viewports: state.viewports });
     let seal = null;
     if (useSeal) ({ bytes, seal } = await sealPdf(bytes, { signer, signedAt }));
     const hash = seal ? seal.hash : await sha256Hex(bytes);
@@ -1129,6 +1130,8 @@ setupFileDrop($('#dropzone'), $('#pdf-input'), openFile);
 updateSigPreviews();
 rewriteLinks();
 show('upload');
+// A file handed over from another tool (e.g. "Sign this PDF" after merging).
+takeHandOff().then((f) => f && openFile(f)).catch(() => {});
 
 // Expose for debugging in the console.
 window.inkwell = { state };

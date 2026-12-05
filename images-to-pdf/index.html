@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>Images to PDF: turn photos or scans into one PDF (free, no upload) – SignLocally</title>
+  <meta name="description" content="Combine JPG, PNG or WebP photos and scans into a single PDF. Reorder, rotate, pick A4 or Letter. Runs in your browser; nothing is uploaded." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#2741C4" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="tool-page">
+  <header class="app-header tool-header">
+    <div class="wrap header-row">
+      <span class="row-gap">
+        <a class="logo" href="/" data-site-href="/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3-1 5-3 7-6l7-9a2 2 0 0 1 3 3l-9 7c-3 2-5 4-6 7"/><path d="M14 7l3 3"/></svg><span>SignLocally</span></a>
+        <nav class="tool-nav" aria-label="Tools">
+        <div class="tools-dd">
+          <button type="button" class="tools-dd-btn" aria-haspopup="true">Tools <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="tools-menu" role="menu">
+            <div class="tools-cols"><div class="tools-col"><span class="eyebrow">Sign</span><a href="/sign-pdf/" role="menuitem"><span class="ticon sm t-blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3-1 5-3 7-6l7-9a2 2 0 0 1 3 3l-9 7c-3 2-5 4-6 7"/><path d="M14 7l3 3"/></svg></span>Sign a document</a><a href="/signature-maker/" role="menuitem"><span class="ticon sm t-violet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c2-6 4-9 6-9s1 6 3 6 2-4 4-4 2 3 3 3"/><path d="M3 21h18"/></svg></span>Signature maker</a><a href="/verify-pdf/" role="menuitem"><span class="ticon sm t-green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Check a signed PDF</a></div><div class="tools-col"><span class="eyebrow">PDF</span><a href="/images-to-pdf/" role="menuitem"><span class="ticon sm t-red"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="10" height="8" rx="1"/><path d="M3 10l3-3 3 3"/><path d="M15 8h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-3"/></svg></span>Images to PDF</a><a href="/merge-pdf/" role="menuitem"><span class="ticon sm t-red"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a6 6 0 0 0 6 6h0a6 6 0 0 1 6 6"/><path d="M18 3v6a6 6 0 0 1-6 6"/></svg></span>Merge PDFs</a></div><div class="tools-col"><span class="eyebrow">Edit</span><a href="/image-editor/" role="menuitem"><span class="ticon sm t-amber"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>Image editor</a></div><div class="tools-col"><span class="eyebrow">Images</span><a href="/image-converter/" role="menuitem"><span class="ticon sm t-teal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3"/><path d="M20 17H7l3 3"/></svg></span>Image converter</a></div></div>
+            <a class="tools-all" href="/tools/" data-site-href="/tools/">See all tools &rarr;</a>
+          </div>
+        </div>
+          <a class="nav-sign" href="/sign-pdf/">Sign a document</a>
+        </nav>
+      </span>
+      <span class="badge-local"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="long">Your files stay on this device</span><span class="short">Private</span></span>
+    </div>
+  </header>
+  <section id="view-start" class="view">
+    <div class="wrap tool-start">
+      <span class="ticon xl t-red"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="10" height="8" rx="1"/><path d="M3 10l3-3 3 3"/><path d="M15 8h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-3"/></svg></span>
+      <h1>Images to PDF</h1>
+      <p class="tool-sub">Turn photos or scans into one PDF, in the order you want.</p>
+      <label for="file-input" class="dropzone tool-drop" id="dropzone">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6"/><path d="M9 14l3-3 3 3"/></svg>
+        <span class="btn btn-primary btn-xl">Choose photos</span>
+        <span class="drop-hint">or drop them here · JPG, PNG, WebP</span>
+      </label>
+      <input id="file-input" type="file" accept="image/*" multiple hidden />
+      <ul class="tool-ticks"><li>No upload</li><li>No sign-up</li><li>No watermark</li></ul>
+      <p class="private-line"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Everything happens in your browser. Your files never leave this device.</p>
+    </div>
+  </section>
+  <section id="view-work" class="view" hidden>
+    <div class="tool-split">
+      <main class="tool-main">
+        <div class="tool-title-row">
+          <div class="tool-title"><h1>Images to PDF</h1><p id="count-line"></p></div>
+          <label for="more-input" class="btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add photos</label>
+          <input id="more-input" type="file" accept="image/*" multiple hidden />
+        </div>
+        <div class="page-grid" id="page-grid"></div>
+        <div class="page-tools" id="page-tools" hidden>
+          <button type="button" class="btn btn-sm" data-act="left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Earlier</button>
+          <button type="button" class="btn btn-sm" data-act="right">Later<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+          <button type="button" class="btn btn-sm" data-act="rotate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>Rotate</button>
+          <button type="button" class="btn btn-sm danger" data-act="remove"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Remove</button>
+        </div>
+      </main>
+      <aside class="tool-panel">
+        <div class="opt-group"><span class="label">Page size</span><div class="seg" role="radiogroup" data-seg="size"><button type="button" data-v="a4" class="on" aria-pressed="true">A4</button><button type="button" data-v="letter" class="" aria-pressed="false">Letter</button><button type="button" data-v="fit" class="" aria-pressed="false">Fit photo</button></div></div>
+        <div class="opt-group" id="orient-group"><span class="label">Orientation</span><div class="seg" role="radiogroup" data-seg="orient"><button type="button" data-v="auto" class="on" aria-pressed="true">Auto</button><button type="button" data-v="portrait" class="" aria-pressed="false">Portrait</button><button type="button" data-v="landscape" class="" aria-pressed="false">Landscape</button></div><span class="muted small">Auto turns each page to match its photo.</span></div>
+        <div class="opt-group"><span class="label">Margin</span><div class="seg" role="radiogroup" data-seg="margin"><button type="button" data-v="none" class="" aria-pressed="false">None</button><button type="button" data-v="small" class="on" aria-pressed="true">Small</button><button type="button" data-v="large" class="" aria-pressed="false">Large</button></div></div>
+        <label class="check-row"><input type="checkbox" id="compress" /> Make it smaller for email</label>
+        <div class="panel-actions">
+          <label class="field-label">PDF name <input type="text" id="out-name" value="Photos.pdf" /></label>
+          <button type="button" class="btn btn-primary btn-xl btn-block" id="make">Make PDF</button>
+          <p class="private-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Your photos stay on this device.</span></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section id="view-done" class="view" hidden>
+    <div class="wrap tool-done">
+      <span class="ok-circle big"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+      <h1 id="done-title">Your file is ready</h1>
+      <div class="file-card"><span class="type-badge type-badge-lg" id="done-badge">PDF</span><span class="file-card-text"><b id="done-name"></b><small id="done-meta"></small></span></div>
+      <button type="button" class="btn btn-primary btn-xl btn-block" id="done-download"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span id="done-download-label">Download</span></button>
+      <button type="button" class="btn btn-block" id="done-share" hidden>Share…</button>
+      <div class="done-next" id="done-next-wrap" hidden>
+        <span class="eyebrow">What next?</span>
+        <div id="done-next" class="next-list"></div>
+      </div>
+      <div class="done-links">
+        <button type="button" class="link-btn" id="done-back">Go back and change it</button>
+        <button type="button" class="link-btn" id="done-restart">Start over</button>
+      </div>
+    </div>
+  </section>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/src/tools/imagesToPdf.js"></script>
+</body>
+</html>

@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import config from '../site.config.js';
 import { home, pages, privacy, trust } from '../content/pages.js';
+import { toolGroups, comingSoon, toolsPage, ICONS as TOOL_ICONS } from '../content/tools.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const prod = process.argv.includes('--prod');
@@ -34,7 +35,7 @@ const ANALYTICS = prod
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fill = (html) => html.replaceAll('{{APP}}', APP);
-const all = [home, ...pages, privacy, ...trust];
+const all = [home, toolsPage, ...pages, privacy, ...trust];
 const byPath = Object.fromEntries(all.map((p) => [p.path, p]));
 
 const ICON = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3-1 5-3 7-6l7-9a2 2 0 0 1 3 3l-9 7c-3 2-5 4-6 7"/><path d="M14 7l3 3"/></svg>';
@@ -81,6 +82,48 @@ function faqLd(faq) {
   });
 }
 
+const toolLink = (cls, inner, href) => `<a class="${cls}" href="${APP}${href}" data-app-href="${href}">${inner}</a>`;
+const smallIcon = (k) => TOOL_ICONS[k].replace('width="22" height="22"', 'width="16" height="16"');
+
+function toolsMenu() {
+  const cols = toolGroups.map(([g, items]) => `<div class="tools-col"><span class="eyebrow">${esc(g)}</span>${items.map(([k, tone, name, , href]) => toolLink('', `<span class="ticon sm ${tone}">${smallIcon(k)}</span>${esc(name)}`, href)).join('')}</div>`).join('');
+  return `<div class="tools-dd">
+          <button type="button" class="tools-dd-btn" aria-haspopup="true">Tools <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="tools-menu" role="menu"><div class="tools-cols">${cols}</div><a class="tools-all" href="/tools/">See all tools &rarr;</a></div>
+        </div>`;
+}
+
+function toolCard([k, tone, name, line, href, isNew]) {
+  return toolLink('tool-card', `<span class="ticon ${tone}">${TOOL_ICONS[k]}</span><span class="tool-card-text"><b>${esc(name)}${isNew ? '<span class="new">New</span>' : ''}</b><span>${esc(line)}</span></span>`, href);
+}
+
+function renderTools(p) {
+  const groups = toolGroups.map(([g, items]) => `      <section class="tools-group">
+        <h2>${esc(g)}</h2>
+        <div class="tools-grid">${items.map(toolCard).join('')}</div>
+      </section>`).join('\n');
+  const body = `    <section class="hp-hero tools-hero">
+      <div class="wrap tools-hero-inner">
+        <span class="hp-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Nothing is uploaded. Ever.</span>
+        <h1>${esc(p.h1)} <span class="accent">${esc(p.h1Accent)}</span></h1>
+        <p class="hp-lead">${esc(p.lead)}</p>
+        <label class="tool-search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="tool-search" placeholder="Search tools, e.g. &quot;merge&quot; or &quot;png&quot;" aria-label="Search tools" /></label>
+      </div>
+    </section>
+    <div class="wrap tools-body">
+${groups}
+      <p class="tools-none" id="tools-none" hidden>No tool matches that yet.</p>
+      <p class="tools-soon"><b>Coming soon:</b> ${comingSoon.map(esc).join(' · ')}</p>
+      <div class="tools-private">
+        <span class="ticon green-dark">${TOOL_ICONS.check}</span>
+        <span><b>Every tool runs on your device</b><span>Your files are never sent to a server, so there is nothing to leak or delete later.</span></span>
+        <a href="/privacy/">How we keep it private &rarr;</a>
+      </div>
+      ${ad('article-bottom')}
+    </div>`;
+  return layout(p, body).replace('<body class="site">', '<body class="site hp-page tools-page">');
+}
+
 function layout(page, body, extraHead = '') {
   const url = SITE + page.path;
   return `<!doctype html>
@@ -111,10 +154,10 @@ function layout(page, body, extraHead = '') {
     <div class="wrap header-row">
       <a class="logo" href="/">${ICON}<span>${esc(config.name)}</span></a>
       <nav class="nav">
+        ${toolsMenu()}
         <a href="/#how">How it works</a>
         <a href="/guides/electronic-vs-digital-signature/">Guides</a>
         <a href="${APP}/verify-pdf/" data-app-href="/verify-pdf/">Check a signed PDF</a>
-        <a href="/#faq">FAQ</a>
       </nav>
       <a class="btn btn-primary header-cta" href="${APP}/sign-pdf/" data-app-href="/sign-pdf/"><span class="long">Sign a document</span><span class="short">Sign now</span></a>
     </div>
@@ -128,6 +171,7 @@ ${body}
       <nav class="footer-links" aria-label="Footer">
         <a href="${APP}/sign-pdf/" data-app-href="/sign-pdf/">Sign a document</a>
         <a href="${APP}/verify-pdf/" data-app-href="/verify-pdf/">Verify a signed PDF</a>
+        <a href="/tools/">All tools</a>
         ${pages.map((p) => `<a href="${p.path}">${esc(p.nav)}</a>`).join('\n        ')}
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
@@ -229,6 +273,11 @@ function renderHome(p) {
       <div class="hp-faq-list">${p.faq.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(f.q)}</summary><p>${fill(f.a)}</p></details>`).join('')}</div>
     </section>
     <section class="wrap hp-section">
+      <div class="hp-head"><h2>More free tools</h2><p>Same promise: your files never leave your device.</p></div>
+      <div class="tools-grid">${toolGroups.flatMap(([, items]) => items).filter(([, , , , href]) => href !== '/sign-pdf/' && href !== '/verify-pdf/').map(toolCard).join('')}</div>
+      <div class="hp-center"><a class="btn" href="/tools/">See all tools &rarr;</a></div>
+    </section>
+    <section class="wrap hp-section">
       <div class="hp-final">
         <div><h2>Got a document waiting?</h2><p>Sign it now. It takes about a minute, and it never leaves your device.</p></div>
         ${appLink('btn btn-hero btn-white', 'Sign a document now →')}
@@ -278,6 +327,7 @@ function write(rel, content) {
 const outputs = [['index.html', renderHome(home)]];
 // Always forward slashes (works on Windows too, and Vite expects them).
 const entry = (urlPath) => `${urlPath.replace(/^\/+/, '')}index.html`;
+outputs.push([entry(toolsPage.path), renderTools(toolsPage)]);
 for (const p of pages) outputs.push([entry(p.path), renderArticle(p)]);
 outputs.push([entry(privacy.path), renderArticle(privacy, { ads: false })]);
 for (const p of trust) outputs.push([entry(p.path), renderArticle(p, { ads: false })]);

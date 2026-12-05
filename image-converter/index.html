@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>Image converter: JPG, PNG, WebP, resize and shrink (free, no upload) – SignLocally</title>
+  <meta name="description" content="Convert images between JPG, PNG and WebP, resize them and make them smaller. Removes location data. Runs in your browser; nothing is uploaded." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#2741C4" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="tool-page">
+  <header class="app-header tool-header">
+    <div class="wrap header-row">
+      <span class="row-gap">
+        <a class="logo" href="/" data-site-href="/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3-1 5-3 7-6l7-9a2 2 0 0 1 3 3l-9 7c-3 2-5 4-6 7"/><path d="M14 7l3 3"/></svg><span>SignLocally</span></a>
+        <nav class="tool-nav" aria-label="Tools">
+        <div class="tools-dd">
+          <button type="button" class="tools-dd-btn" aria-haspopup="true">Tools <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="tools-menu" role="menu">
+            <div class="tools-cols"><div class="tools-col"><span class="eyebrow">Sign</span><a href="/sign-pdf/" role="menuitem"><span class="ticon sm t-blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3-1 5-3 7-6l7-9a2 2 0 0 1 3 3l-9 7c-3 2-5 4-6 7"/><path d="M14 7l3 3"/></svg></span>Sign a document</a><a href="/signature-maker/" role="menuitem"><span class="ticon sm t-violet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c2-6 4-9 6-9s1 6 3 6 2-4 4-4 2 3 3 3"/><path d="M3 21h18"/></svg></span>Signature maker</a><a href="/verify-pdf/" role="menuitem"><span class="ticon sm t-green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Check a signed PDF</a></div><div class="tools-col"><span class="eyebrow">PDF</span><a href="/images-to-pdf/" role="menuitem"><span class="ticon sm t-red"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="10" height="8" rx="1"/><path d="M3 10l3-3 3 3"/><path d="M15 8h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-3"/></svg></span>Images to PDF</a><a href="/merge-pdf/" role="menuitem"><span class="ticon sm t-red"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a6 6 0 0 0 6 6h0a6 6 0 0 1 6 6"/><path d="M18 3v6a6 6 0 0 1-6 6"/></svg></span>Merge PDFs</a></div><div class="tools-col"><span class="eyebrow">Edit</span><a href="/image-editor/" role="menuitem"><span class="ticon sm t-amber"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>Image editor</a></div><div class="tools-col"><span class="eyebrow">Images</span><a href="/image-converter/" role="menuitem"><span class="ticon sm t-teal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3"/><path d="M20 17H7l3 3"/></svg></span>Image converter</a></div></div>
+            <a class="tools-all" href="/tools/" data-site-href="/tools/">See all tools &rarr;</a>
+          </div>
+        </div>
+          <a class="nav-sign" href="/sign-pdf/">Sign a document</a>
+        </nav>
+      </span>
+      <span class="badge-local"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="long">Your files stay on this device</span><span class="short">Private</span></span>
+    </div>
+  </header>
+  <section id="view-start" class="view">
+    <div class="wrap tool-start">
+      <span class="ticon xl t-teal"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3"/><path d="M20 17H7l3 3"/></svg></span>
+      <h1>Image converter</h1>
+      <p class="tool-sub">Change format, size and quality for one photo or many.</p>
+      <label for="file-input" class="dropzone tool-drop" id="dropzone">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6"/><path d="M9 14l3-3 3 3"/></svg>
+        <span class="btn btn-primary btn-xl">Choose images</span>
+        <span class="drop-hint">or drop them here · JPG, PNG, WebP and more</span>
+      </label>
+      <input id="file-input" type="file" accept="image/*" multiple hidden />
+      <ul class="tool-ticks"><li>No upload</li><li>No sign-up</li><li>No watermark</li></ul>
+      <p class="private-line"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Everything happens in your browser. Your files never leave this device.</p>
+    </div>
+  </section>
+  <section id="view-work" class="view" hidden>
+    <div class="tool-split">
+      <main class="tool-main">
+        <div class="tool-title-row">
+          <div class="tool-title"><h1>Image converter</h1><p>Pick a format on the right, then convert.</p></div>
+          <label for="more-input" class="btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add images</label>
+          <input id="more-input" type="file" accept="image/*" multiple hidden />
+        </div>
+        <ol class="file-list" id="img-list"></ol>
+      </main>
+      <aside class="tool-panel">
+        <div class="opt-group"><span class="label">Convert to</span><div class="seg" role="radiogroup" data-seg="format"><button type="button" data-v="jpg" class="on" aria-pressed="true">JPG</button><button type="button" data-v="png" class="" aria-pressed="false">PNG</button><button type="button" data-v="webp" class="" aria-pressed="false">WebP</button></div></div>
+        <div class="opt-group" id="quality-group"><span class="label-row"><span class="label">Quality</span><span class="muted small" id="quality-label"></span></span><input type="range" id="quality" min="40" max="100" step="5" value="85" /></div>
+        <div class="opt-group"><span class="label">Size</span><div class="seg" role="radiogroup" data-seg="resize"><button type="button" data-v="keep" class="on" aria-pressed="true">Keep</button><button type="button" data-v="1920" class="" aria-pressed="false">1920 px</button><button type="button" data-v="1280" class="" aria-pressed="false">1280 px</button><button type="button" data-v="custom" class="" aria-pressed="false">Custom</button></div>
+          <label class="custom-px" id="custom-wrap" hidden>Longest side <input type="number" id="custom-px" min="16" max="10000" value="1000" /> px</label>
+          <span class="muted small">Longest side. Smaller images are never enlarged.</span></div>
+        <p class="muted small">Location and camera data are always removed.</p>
+        <div class="panel-actions">
+          <button type="button" class="btn btn-primary btn-xl btn-block" id="convert">Convert</button>
+          <button type="button" class="btn btn-block" id="zip" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download all (ZIP)</button>
+          <p class="private-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Converted on this device. Nothing is uploaded.</span></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/src/tools/imageConverter.js"></script>
+</body>
+</html>

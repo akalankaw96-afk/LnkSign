@@ -29,9 +29,9 @@ function safeText(font, text) {
  * @param {Uint8Array} opts.bytes      original PDF bytes
  * @param {Array} opts.fields          placed fields
  * @param {Array} opts.viewports       pdf.js viewports at scale 1, one per page
- * @param {object|null} opts.audit     audit info, or null to skip the audit page
  */
-export async function buildSignedPdf({ bytes, fields, viewports, audit }) {
+// The signed PDF has exactly the original pages: no certificate or extra page is added.
+export async function buildSignedPdf({ bytes, fields, viewports }) {
   const doc = await PDFDocument.load(bytes, { updateMetadata: false });
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
@@ -72,71 +72,5 @@ export async function buildSignedPdf({ bytes, fields, viewports, audit }) {
     }
   }
 
-  if (audit) addAuditPage(doc, font, bold, audit);
-
   return doc.save();
-}
-
-function addAuditPage(doc, font, bold, a) {
-  const page = doc.addPage([612, 792]);
-  const ink = rgb(0.08, 0.09, 0.15);
-  const grey = rgb(0.35, 0.38, 0.47);
-  let y = 730;
-  page.drawText('Signing certificate', { x: 56, y, size: 22, font: bold, color: ink });
-  y -= 22;
-  page.drawText('Signed privately with SignLocally (signlocally.com). No data left the signer’s device.', { x: 56, y, size: 10, font, color: grey });
-  y -= 36;
-
-  const rows = [
-    ['Document', a.fileName],
-    ['Signer', a.signer || '(not given)'],
-    ['Signed at', `${a.signedAtLocal}  (${a.signedAt})`],
-    ['Pages', `${a.pageCount} original + this page`],
-    ['Fields', a.fieldSummary],
-    ['Original SHA-256', a.originalHash],
-    ['Tamper seal', a.seal ? 'Yes — ECDSA P-256 seal appended to this file' : 'No'],
-    ['Time source', 'Signer’s device clock (not independently verified)'],
-  ];
-  for (const [k, v] of rows) {
-    page.drawText(k, { x: 56, y, size: 10, font: bold, color: grey });
-    const lines = wrap(safeText(font, v), font, 10, 380);
-    for (const line of lines) {
-      page.drawText(line, { x: 180, y, size: 10, font, color: ink });
-      y -= 15;
-    }
-    y -= 9;
-  }
-
-  y -= 10;
-  page.drawText('Fields placed', { x: 56, y, size: 13, font: bold, color: ink });
-  y -= 20;
-  for (const f of a.fields.slice(0, 30)) {
-    page.drawText(safeText(font, `Page ${f.page + 1} · ${f.type}${f.text ? ': ' + f.text : ''}`).slice(0, 90), { x: 56, y, size: 10, font, color: ink });
-    y -= 14;
-    if (y < 60) break;
-  }
-}
-
-function wrap(text, font, size, maxWidth) {
-  const out = [];
-  let line = '';
-  for (const word of String(text).split(/(\s+)/)) {
-    // Break very long tokens (like hashes) by character.
-    let w = word;
-    while (font.widthOfTextAtSize(line + w, size) > maxWidth) {
-      if (!line.trim() && w.length > 1) {
-        let i = w.length;
-        while (i > 1 && font.widthOfTextAtSize(w.slice(0, i), size) > maxWidth) i--;
-        out.push(w.slice(0, i));
-        w = w.slice(i);
-      } else {
-        out.push(line.trimEnd());
-        line = '';
-        w = w.trimStart();
-      }
-    }
-    line += w;
-  }
-  if (line.trim()) out.push(line.trimEnd());
-  return out.length ? out : [''];
 }
