@@ -113,7 +113,7 @@ function renderTools(p) {
     <div class="wrap tools-body">
 ${groups}
       <p class="tools-none" id="tools-none" hidden>No tool matches that yet.</p>
-      <section class="tools-group tools-guides"><h2>How-to guides</h2><ul class="guide-links">${pages.filter((g) => g.app).map((g) => `<li><a href="${g.path}">${esc(g.h1)}</a></li>`).join('')}</ul></section>
+      <section class="tools-group tools-guides"><h2>How-to guides</h2><ul class="guide-links">${[...pages.filter((g) => g.featured), ...pages.filter((g) => g.app)].map((g) => `<li><a href="${g.path}">${esc(g.h1)}</a></li>`).join('')}</ul></section>
       <p class="tools-soon"><b>Coming soon:</b> ${comingSoon.map(esc).join(' · ')}</p>
       <div class="tools-private">
         <span class="ticon green-dark">${TOOL_ICONS.check}</span>
@@ -245,6 +245,10 @@ function renderHome(p) {
     <section class="wrap hp-section">
       <div class="hp-head"><h2>What do you want to sign?</h2><p>Pick your file type. You get the same type back, signed.</p></div>
       <div class="hp-types">${types.map(([k, ext, t, d, short, go]) => appLink(`hp-type type-${k}`, `<span class="hp-ficon">${ext}</span><span class="hp-type-text"><b>${t}</b><span class="long">${d}</span><span class="short">${short}</span></span><span class="hp-go">${go} →</span>`)).join('')}</div>
+    </section>
+    <section class="wrap hp-section hp-guides">
+      <div class="hp-head"><h2>Popular guides</h2></div>
+      <ul class="guide-cards">${pages.filter((g) => g.featured).map((g) => `<li><a href="${g.path}"><b>${esc(g.h1)}</b><span>${esc(g.description)}</span></a></li>`).join('')}</ul>
     </section>
     <section class="wrap hp-section" id="how">
       <div class="hp-head"><h2>Three steps. About a minute.</h2><p>If you can sign on paper, you can do this.</p></div>

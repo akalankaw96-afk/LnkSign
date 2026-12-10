@@ -3,6 +3,12 @@
 import * as pdfjsLib from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
+// Start the worker as soon as the page loads, not when the first PDF is
+// opened, so the tool keeps working if the internet goes away afterwards.
+try {
+  pdfjsLib.GlobalWorkerOptions.workerPort = new Worker(workerUrl, { type: 'module' });
+} catch {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
+}
 
 export { pdfjsLib };
